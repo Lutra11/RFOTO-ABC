@@ -1,9 +1,9 @@
 # Manuscript figures
 
-`pdf/` contains the **14 figures of the revised manuscript** (Telecommunication Systems major revision, December 2026). These are the exact vector assets referenced by the LaTeX source. `png/` holds matching 160-dpi raster previews for quick viewing; regenerate them with:
+`pdf/` contains the **14 figures of the revised manuscript** (Telecommunication Systems major revision, December 2026). These are the exact vector assets referenced by the LaTeX source. `png/` holds matching 160-dpi raster previews for quick viewing; regenerate them from `pdf/` with PyMuPDF:
 
 ```bash
-python tools/regenerate_png_previews.py   # pdf -> png at 160 dpi
+python -c "import pymupdf,pathlib; [pymupdf.open(f)[0].get_pixmap(dpi=160).save('png/'+f.stem+'.png') for f in sorted(pathlib.Path('pdf').glob('*.pdf'))]"
 ```
 
 | File | Manuscript figure | Content |
