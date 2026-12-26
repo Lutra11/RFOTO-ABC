@@ -9,9 +9,9 @@ The SP numbering is the suggested attachment numbering for submission.
 
 | File | Description | Rows |
 |---|---|---|
-| SP-1.csv | Small-scale reference instance validation (Table 1): multi-algorithm, per-run results | 60 |
+| SP-1.csv | Small-scale reference instance validation (S0): multi-algorithm, per-run results | 60 |
 | SP-2.csv | Main comparison (Table 5 / Fig. 3): six scenarios S1-S6 under a unified budget, 11 optimizers x 20 paired runs, per-run full metrics (objective / delay / energy / success / violation / fairness / runtime, 27 columns) | 1980 |
-| SP-3.csv | Convergence trajectories (Fig. 3): best-so-far objective at every evaluation checkpoint, all runs | 12200 |
+| SP-3.csv | Convergence trajectories: best-so-far objective at every evaluation checkpoint, all runs | 12200 |
 | SP-4.csv | Main-comparison paired significance tests (Wilcoxon + Holm + A12) | 5 |
 | SP-5.csv | Main-comparison Friedman average ranks | 6 |
 
@@ -46,7 +46,7 @@ The SP numbering is the suggested attachment numbering for submission.
 | File | Description | Rows |
 |---|---|---|
 | SP-17.csv | Parameter sensitivity, original protocol (Table 10): 8 parameters x multiple levels x 6 runs | 174 |
-| SP-18.csv | **Complete parameter-sensitivity data** (Table 10 / Fig. 9, 20-run edition): 8 parameters x value grid x S1-S6 x 20 runs, per-run | 580 |
+| SP-18.csv | **Complete parameter-sensitivity data** (Table 10 / Fig. 8, 20-run edition): 8 parameters x value grid x S1-S6 x 20 runs, per-run | 580 |
 | SP-19.csv | Objective-weight sensitivity (Table 10b): 18 weight settings x six scenarios x 20 runs x 4 optimizers, per-run (lambda order: failure .35 / violation .30 / occupancy .15 / utility .20, plus perturbations) | 9120 |
 | SP-20.csv | Extended temperature sweep (Table 11b): theta in {0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 3.2} x six scenarios x 20 paired runs; includes the theta=1.6 shared-decoder method comparison (LSHADE / PSO / DE / JADE) | 1800 |
 
@@ -61,12 +61,12 @@ The SP numbering is the suggested attachment numbering for submission.
 
 | File | Description | Rows |
 |---|---|---|
-| SP-23.csv | Reliability stress test (Table 4): additional-blockage probability gradient x runs x algorithms, per-run | 300 |
-| SP-24.csv | Fairness-efficiency trade-off (Table 5): fairness-weight gradient x runs x algorithms, per-run | 90 |
-| SP-25.csv | Resource scarcity, original protocol (Table 6): bandwidth x CPU 5x5 grid x 8 runs, per-run | 200 |
+| SP-23.csv | Reliability stress test: additional-blockage probability gradient x runs x algorithms, per-run | 300 |
+| SP-24.csv | Fairness-efficiency trade-off: fairness-weight gradient x runs x algorithms, per-run | 90 |
+| SP-25.csv | Resource scarcity, original protocol: bandwidth x CPU 5x5 grid x 8 runs, per-run | 200 |
 | SP-26.csv | **Complete resource-scarcity data** (Fig. 10, 20-run edition): 25 grid cells x 20 paired runs, per-run | 500 |
 | SP-27.csv | Scalability (Table 14): user count x server grid x runs, objective and runtime per-run | 150 |
-| SP-28.csv | Out-of-distribution robustness, original protocol (Table 11): 4 OOD cases x 15 runs, per-run | 180 |
+| SP-28.csv | Out-of-distribution robustness, original protocol: 4 OOD cases x 15 runs, per-run | 180 |
 | SP-29.csv | **Complete OOD robustness data** (Table 12 / Fig. 11, 20-run edition): 4 cases x 20 runs, per-run | 240 |
 
 ### H. Heterogeneity and interference coupling (SP-30 / SP-31)
@@ -87,20 +87,20 @@ The SP numbering is the suggested attachment numbering for submission.
 
 | File | Description | Rows |
 |---|---|---|
-| SP-34.csv | Dynamic rolling optimization, original protocol (Table 15): multiple episodes x 50 slots x algorithms, per-slot | 750 |
-| SP-35.csv | **Complete 20-episode dynamic rolling data** (Table 15 / Fig. 13): 20 episodes x 50 slots x 4 algorithms, per-slot, including load_state / active_users / assignment_changes | 4000 |
+| SP-34.csv | Dynamic rolling optimization, original protocol: multiple episodes x 50 slots x algorithms, per-slot | 750 |
+| SP-35.csv | **Complete 20-episode dynamic rolling data** (Table 15 / Fig. 14): 20 episodes x 50 slots x 4 algorithms, per-slot, including load_state / active_users / assignment_changes | 4000 |
 | SP-36.csv | Dynamic rolling supplement: Max-gain and a second-seed Cold-RFOTO, paired to the same episodes/slots as SP-35 (completes the five rows of Table 15) | 2000 |
 
 ### K. Diagnostic experiments and audits (SP-37 ... SP-47)
 
 | File | Description | Rows |
 |---|---|---|
-| SP-37.csv | S2 / S4 boundary-failure scenario diagnosis (Table 14) | 2 |
-| SP-38.csv | Ablation anomaly explanation (Table 15): RFOTO-ABC-D and -RF resource-skew diagnosis, summary | 8 |
-| SP-39.csv | Ablation resource-skew raw per-run data (underlying Table 15) | 40 |
-| SP-40.csv | Dynamic warm-start budget diagnosis (Table 16): budget x perturbation regime x runs, per-run | 336 |
-| SP-41.csv | Alibaba workload-mapping validation (Table 17 / Fig. 2): source-distribution vs generated-scenario evidence items | 5 |
-| SP-42.csv | Revision significance-test summary (Table 6b, R1C4): Cliff's delta / rank-biserial / Wilcoxon p + Holm / bootstrap 95% CI / MDE, 120 pairs per comparison | 15 |
+| SP-37.csv | S2 / S4 boundary-failure scenario diagnosis | 2 |
+| SP-38.csv | Ablation anomaly explanation: RFOTO-ABC-D and -RF resource-skew diagnosis, summary | 8 |
+| SP-39.csv | Ablation resource-skew raw per-run data | 40 |
+| SP-40.csv | Dynamic warm-start budget diagnosis: budget x perturbation regime x runs, per-run | 336 |
+| SP-41.csv | Alibaba workload-mapping validation (Fig. 2): source-distribution vs generated-scenario evidence items | 5 |
+| SP-42.csv | Revision significance-test summary (Table 6b): Cliff's delta / rank-biserial / Wilcoxon p + Holm / bootstrap 95% CI / MDE, 120 pairs per comparison | 15 |
 | SP-43.json | Main-comparison statistical-test metadata (Friedman test details) | — |
 | SP-44.json | Advanced-comparison metadata: environment, 11-algorithm roster, 320 FE budget, 453 s runtime | — |
 | SP-45.json | Revision campaign metadata: r1c3-weights, 20 runs x 400 FE, 2026-12-23, 1972 s | — |
@@ -138,13 +138,13 @@ Campaign-specific columns: `ladder_step` (SP-14), `weight_setting` / `weights` (
 | Table 6b effect sizes | SP-15 + SP-42 |
 | Table 7 matched init / Table 9 controlled interventions | SP-11 / SP-12 |
 | Table 8 ablation / Table 8b component ladder | SP-13 / SP-14 |
-| Table 10 parameter sensitivity / Fig. 9 | **SP-18 (complete 20-run)** |
+| Table 10 parameter sensitivity / Fig. 8 | **SP-18 (complete 20-run)** |
 | Table 10b weight sensitivity | SP-19 |
 | Table 11 temperature / Table 11b extended temperature | SP-21 / SP-20 |
 | Table 12 OOD / Fig. 11 | SP-29 |
 | Table 13 new-instance configurations / Fig. 12 | SP-22 |
 | Table 14 scalability / Table 14b boundary | SP-27 / SP-32 |
-| Table 15 dynamic rolling / Fig. 13 | SP-35 + SP-36 |
+| Table 15 dynamic rolling / Fig. 14 | SP-35 + SP-36 |
 | Table 15b heterogeneity / Table 16b queue-interference | SP-30 / SP-31 |
 | Table 18b warm start | SP-33 |
 | Fig. 2 workload mapping / Fig. 10 resource scarcity | SP-41 / SP-26 |
