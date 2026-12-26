@@ -31,7 +31,6 @@ REQUIRED_PATHS = [
     "datas/README.md",
     "datas/DATA_DICTIONARY.md",
     "images/README.md",
-    "images/FIGURE_INDEX.md",
 ]
 
 

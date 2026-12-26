@@ -29,7 +29,6 @@ The experiments were designed for CPU execution. A GPU is not required.
 |---|---|---|
 | Curated-data inspection | Use already packaged tables, raw CSVs, and figures. | No computation required. |
 | Package validation | Check required files and artifact counts. | `python experiments/check_package.py` |
-| Rebuild manifest | Refresh file list, sizes, and optional SHA-256 checksums. | `python experiments/refresh_manifest.py --hash` |
 | Rebuild figures/tables | Regenerate manuscript tables and figures from raw result CSV/JSON files. | `python experiments/analyze_and_plot.py` |
 | Rerun core experiments | Recompute Sections 4.7--4.18. | `python experiments/run_experiments.py` |
 | Rerun enhanced diagnostics | Recompute S2/S4, ablation-anomaly, warm-start, and Alibaba-mapping diagnostics. | `python experiments/enhanced_diagnostic_experiments.py` |

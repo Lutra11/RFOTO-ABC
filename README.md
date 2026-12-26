@@ -35,8 +35,6 @@ datas/raw_results/    Frozen per-run CSVs for every experiment
 supplement_material/ SP-1 ... SP-49: complete supplementary data package
 images/               14 manuscript figures (pdf + png)
 datasets/             Alibaba workload + wireless channel setup guide
-tools/                Validation, replay, table export, figure regeneration
-docs/                 Manuscript alignment and reporting boundaries
 ```
 
 ## Quick start
@@ -49,7 +47,6 @@ python experiments/run_single_experiment.py 4-8   # main comparison, S1-S6
 - **Per-figure plotting data**: `supplement_material/` (SP-1 ... SP-49, see its README)
 - **Reproduction protocol**: [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
 - **Data dictionary**: [datas/DATA_DICTIONARY.md](datas/DATA_DICTIONARY.md)
-- **Package validation**: `python tools/validate_release.py`
 
 ## Reproducibility boundaries
 

@@ -160,7 +160,7 @@ def create_tables():
         .agg(["mean", "std", "median", "max"])
         .reset_index()
     )
-    save_table(t47, "表4-1_小规模最佳已观测值对比.csv")
+    save_table(t47, "Table4-1_small_reference.csv")
 
     main = read("exp48_main_comparison.csv")
     metrics = [
@@ -174,7 +174,7 @@ def create_tables():
         "runtime_s",
     ]
     t48 = flatten_columns(main.groupby(["scenario", "algorithm"])[metrics].agg(["mean", "std"]).reset_index())
-    save_table(t48, "表4-2_统一预算主对比.csv")
+    save_table(t48, "Table4-2_unified_budget_main.csv")
 
     conv = read("exp49_convergence.csv")
     checkpoint_rows = []
@@ -201,64 +201,64 @@ def create_tables():
         .reset_index()
     )
     t49 = t49.rename(columns={"objective_<lambda_0>": "objective_q25", "objective_<lambda_1>": "objective_q75"})
-    save_table(t49, "表4-3_收敛预算检查点.csv")
+    save_table(t49, "Table4-3_convergence_checkpoints.csv")
 
     specs = [
         (
             "exp410_reliability_stress.csv",
             ["additional_blockage_probability", "algorithm"],
             ["objective", "violation_rate", "reliability_mean", "attempts_mean", "link_failure_rate"],
-            "表4-4_可靠性压力.csv",
+            "Table4-4_reliability_stress.csv",
         ),
         (
             "exp411_fairness_tradeoff.csv",
             ["w_fairness"],
             ["objective", "delay_mean_s", "energy_mean_j", "jain", "utility_p05", "utility_min"],
-            "表4-5_公平性效率权衡.csv",
+            "Table4-5_fairness_efficiency.csv",
         ),
         (
             "exp412_resource_scarcity.csv",
             ["bandwidth_scale", "cpu_scale"],
             ["objective", "delay_mean_s", "violation_rate", "offload_rate"],
-            "表4-6_资源稀缺性.csv",
+            "Table4-6_resource_scarcity.csv",
         ),
         (
             "exp413_scalability.csv",
             ["n_users", "n_servers", "algorithm"],
             ["objective", "runtime_s", "delay_mean_s", "violation_rate"],
-            "表4-7_规模扩展.csv",
+            "Table4-7_scalability.csv",
         ),
         (
             "exp414_ablation.csv",
             ["algorithm"],
             ["objective", "violation_rate", "link_failure_rate", "jain", "runtime_s"],
-            "表4-8_消融实验.csv",
+            "Table4-8_ablation.csv",
         ),
         (
             "exp415_sensitivity.csv",
             ["parameter", "value"],
             ["objective", "violation_rate", "jain", "runtime_s"],
-            "表4-9_参数敏感性.csv",
+            "Table4-9_parameter_sensitivity.csv",
         ),
         (
             "exp416_dynamic.csv",
             ["algorithm"],
             ["objective", "delay_mean_s", "violation_rate", "runtime_s", "assignment_changes"],
-            "表4-10_动态场景.csv",
+            "Table4-10_dynamic_scenario.csv",
         ),
         (
             "exp417_ood.csv",
             ["ood_case", "algorithm"],
             ["objective", "delay_mean_s", "violation_rate", "jain"],
-            "表4-11_分布外鲁棒性.csv",
+            "Table4-11_ood_robustness.csv",
         ),
     ]
     for source, groups, metrics_, target in specs:
         table = flatten_columns(read(source).groupby(groups)[metrics_].agg(["mean", "std", "median"]).reset_index())
         save_table(table, target)
 
-    save_table(read("exp418_ranks.csv"), "表4-12_Friedman平均秩.csv")
-    save_table(read("exp418_pairwise.csv"), "表4-13_Wilcoxon_Holm_A12.csv")
+    save_table(read("exp418_ranks.csv"), "Table4-12_friedman_ranks.csv")
+    save_table(read("exp418_pairwise.csv"), "Table4-13_wilcoxon_holm_a12.csv")
 
 
 def fig_method_framework():

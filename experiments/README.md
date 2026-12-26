@@ -21,7 +21,6 @@ suite scripts can regenerate larger groups of outputs.
 | `update_diagnostic_word_docs.py` | Appends the enhanced diagnostic experiments to the four thesis/manuscript Word documents. |
 | `render_pdf_contact_sheets.py` | Renders Word-exported PDFs into page images/contact sheets for visual QA. |
 | `check_package.py` | Validates the source/data/figure package layout before archiving or submission. |
-| `refresh_manifest.py` | Rebuilds `datas/manifest/MANIFEST.*` and SHA-256 checksum files. |
 
 For a detailed table-to-script map, see [`EXPERIMENT_INDEX.md`](EXPERIMENT_INDEX.md).
 
