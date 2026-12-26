@@ -9,18 +9,18 @@ python tools/regenerate_png_previews.py   # pdf -> png at 160 dpi
 | File | Manuscript figure | Content |
 |---|---|---|
 | Framework.pdf | Fig. 1 | System and solution framework |
-| Fig2.pdf | Fig. 2 | Main comparison across S1-S6 (11 optimizers, matched 20-run) |
-| Fig3.pdf | Fig. 3 | Advanced metaheuristic comparison, panel (a) |
-| Fig4.pdf | Fig. 4 | Matched-initialization comparison |
-| Fig5.pdf | Fig. 5 | Component ablation |
-| Fig6.pdf | Fig. 6 | Controlled ablation |
-| Fig7.pdf | Fig. 7 | Parameter sensitivity (8 parameters x 6 scenarios) |
-| Fig8.pdf | Fig. 8 | Prespecified temperature comparison |
-| Fig9.pdf | Fig. 9 | Resource scarcity |
-| Fig10.pdf | Fig. 10 | Scenario transfer (OOD) |
-| Fig11.pdf | Fig. 11 | Prespecified configurations |
-| Fig12.pdf | Fig. 12 | Scalability |
-| Fig13.pdf | Fig. 13 | Dynamic warm start |
-| Fig14.pdf | Fig. 14 | Convergence and rolling statistics |
+| Fig2.pdf | Fig. 2 | Workload mapping: Alibaba CPU utilization to generated tasks |
+| Fig3.pdf | Fig. 3 | Main comparison across S1-S6 (11 optimizers, matched 20-run) |
+| Fig4.pdf | Fig. 4 | Advanced metaheuristic comparison |
+| Fig5.pdf | Fig. 5 | Matched initialization comparison (S2/S4/S6) |
+| Fig6.pdf | Fig. 6 | Component ablation |
+| Fig7.pdf | Fig. 7 | Controlled ablation (no-risk sampling, no fair selection, etc.) |
+| Fig8.pdf | Fig. 8 | Parameter sensitivity (population, limit, init, etc.) |
+| Fig9.pdf | Fig. 9 | Prespecified temperature comparison (theta=0.8/1.6) |
+| Fig10.pdf | Fig. 10 | Resource scarcity (bandwidth/compute scale) |
+| Fig11.pdf | Fig. 11 | Scenario transfer: bursty load, server heterogeneity, channel shift |
+| Fig12.pdf | Fig. 12 | Prespecified configurations, paired relative gain |
+| Fig13.pdf | Fig. 13 | Scalability (20-200 tasks) |
+| Fig14.pdf | Fig. 14 | Dynamic warm start: rolling decisions and computation time |
 
 Per-figure plotting data: `../supplement_material/` (SP-1 ... SP-49, see its README for the figure-to-file mapping).

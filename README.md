@@ -14,17 +14,17 @@ This repository contains the **reproducible code, raw per-run data, supplementar
 
 ## Results at a glance
 
-![Main comparison](images/png/Fig2.png)
+![Main comparison](images/png/Fig3.png)
 
 Across six workload scenarios (S1-S6, 20 paired runs each), RFOTO-ABC achieves the best mean objective in **all six scenarios** against 11 optimizers, with a **97.9% paired win rate** (705/720) and Holm-corrected significance versus every baseline.
 
-![Advanced comparison](images/png/Fig3.png)
+![Advanced comparison](images/png/Fig4.png)
 
 Against advanced metaheuristics (JADE, LSHADE-lite, CMAES-lite, GWO, Gbest-ABC, MeABC, DE, GA, PSO), RFOTO-ABC keeps the top Friedman rank under identical budgets and matched initializations.
 
-![Parameter sensitivity](images/png/Fig7.png)
+![Parameter sensitivity](images/png/Fig8.png)
 
-![Dynamic warm start](images/png/Fig13.png)
+![Dynamic warm start](images/png/Fig14.png)
 
 ## Repository structure
 
