@@ -1,24 +1,26 @@
 # Manuscript figures
 
-This directory contains the **14 figures of the revised manuscript** (Telecommunication Systems revision, 2026-12). Files under `pdf/` are the exact one-page vector assets referenced by the LaTeX source. Files under `png/` are matching GitHub previews.
+`pdf/` contains the **14 figures of the revised manuscript** (Telecommunication Systems major revision, December 2026). These are the exact vector assets referenced by the LaTeX source. `png/` holds matching 160-dpi raster previews for quick viewing; regenerate them with:
 
-| Manuscript figure | File base name | Source |
-|---:|---|---|
-| 1 | `Framework` | System model and RFOTO-ABC solution workflow |
-| 2 | `Fig01_Workload_Mapping` | `exp422_workload_mapping_validation.csv` |
-| 3 | `Fig02_Main_Comparison` | `exp48_main_comparison.csv` |
-| 4 | `Fig03_Advanced_Comparison_a_Replaced` | `exp423_advanced_algorithm_*` |
-| 5 | `Fig04_Matched_Initialization` | `exp415_sensitivity20.csv` (matched-budget traces) |
-| 6 | `Fig05_Ablation_Single_Panel` | `exp414_ablation.csv` |
-| 7 | `Fig06_Controlled_Ablation` | revision controlled contrasts (Table 9) |
-| 8 | `Fig07_Parameter_Sensitivity` | `exp415b_sensitivity20.csv` |
-| 9 | `Fig08_Prespecified_Temperature` | Table 11 frozen numbers |
-| 10 | `Fig09_Resource_Scarcity` | `exp412b_resource_scarcity20.csv` |
-| 11 | `Fig10_Scenario_Transfer` | `exp417b_ood20.csv` |
-| 12 | `Fig11_Prespecified_Configurations` | Table 13 frozen numbers |
-| 13 | `Fig12_Scalability` | `exp413_scalability.csv` |
-| 14 | `Fig13_Dynamic_Warm_Start` | `exp507_r2c4_rolling20.csv` + `exp507b_r2c4_rolling20_supp.csv` |
+```bash
+python tools/regenerate_png_previews.py   # pdf -> png at 160 dpi
+```
 
-The figure filename retains the historical experimental number, while the manuscript number runs one ahead (the framework became Figure 1).
+| File | Manuscript figure | Content |
+|---|---|---|
+| Framework.pdf | Fig. 1 | System and solution framework |
+| Fig2.pdf | Fig. 2 | Main comparison across S1-S6 (11 optimizers, matched 20-run) |
+| Fig3.pdf | Fig. 3 | Advanced metaheuristic comparison, panel (a) |
+| Fig4.pdf | Fig. 4 | Matched-initialization comparison |
+| Fig5.pdf | Fig. 5 | Component ablation |
+| Fig6.pdf | Fig. 6 | Controlled ablation |
+| Fig7.pdf | Fig. 7 | Parameter sensitivity (8 parameters x 6 scenarios) |
+| Fig8.pdf | Fig. 8 | Prespecified temperature comparison |
+| Fig9.pdf | Fig. 9 | Resource scarcity |
+| Fig10.pdf | Fig. 10 | Scenario transfer (OOD) |
+| Fig11.pdf | Fig. 11 | Prespecified configurations |
+| Fig12.pdf | Fig. 12 | Scalability |
+| Fig13.pdf | Fig. 13 | Dynamic warm start |
+| Fig14.pdf | Fig. 14 | Convergence and rolling statistics |
 
-Figures 8, 9, and 12 aggregate frozen table numbers where per-run CSVs were never stored; their per-figure plotting data are released in `../supplement_material/` (see its README). Figure 14 summarizes three independent episodes; its 150 correlated slots are not treated as 150 independent replicates.
+Per-figure plotting data: `../supplement_material/` (SP-1 ... SP-49, see its README for the figure-to-file mapping).
