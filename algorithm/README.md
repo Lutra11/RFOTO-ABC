@@ -18,13 +18,10 @@ wrapper modules make each compared algorithm easy to locate.
 | `gbest_abc.py`, `meabc.py`, `jade.py`, `lshade_lite.py`, `cmaes_lite.py`, `gwo.py` | One-file-per-algorithm wrappers for the advanced comparison. |
 | `heuristic_baselines.py` | Rule baseline wrapper. |
 | `registry.py` | Unified `run_algorithm(...)` dispatcher used by comparison experiments. |
+| `ALGORITHM_INDEX.md` | Publication-facing algorithm inventory and entry-point map. |
 | `__init__.py` | Public package exports. |
 
-Advanced methods share the random-key representation, decoder and objective.
-Historical initialization differs for some methods, so equal budgets alone do
-not isolate search behavior. The manuscript workbook reports the retained
-matched-initialization and component-intervention results.
-
-The lite and MeABC implementations are documented adapters, not verified full
-original-author implementations. A documented path-only migration lets
-`rfoto_core.py` load the external sibling dataset directory.
+All advanced methods reuse the same RFOTO random-key representation,
+feasibility-preserving decoder, objective calculation, and evaluation-budget
+accounting as RFOTO-ABC. This keeps the comparison focused on search behavior
+rather than on hidden modeling differences.

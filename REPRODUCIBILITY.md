@@ -1,40 +1,90 @@
-# Reproducibility
+# Reproducibility guide
 
-## Environment and external data
+This package is organized as a self-contained research artifact for the
+RFOTO-ABC manuscript. It contains the algorithm implementation, input datasets,
+raw result files, curated tables, and publication figures.
 
-The revision ran on Windows with Python 3.12.14, NumPy 2.3.5, and SciPy 1.18.0. Install compatible packages with `requirements.txt` or `environment.yml`.
+## 1. Environment
 
-Large dataset payloads are distributed separately. Follow [`datasets/DATASET.md`](datasets/DATASET.md); the code reads the repository's sibling `datasets/` directory by default and accepts `RFOTO_DATASETS_DIR` as an override.
+Use either `pip`:
 
-## Commands
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-| Purpose | Command |
-|---|---|
-| Validate figures, workbook structure, historical CSV count, and repository data policy | `python tools/validate_release.py` |
-| Summarize a core group | `python experiments/01_comparison.py` (or 02–04) |
-| Replay a historical group | `python tools/historical_replay.py main` |
+or `conda`:
 
-The four experiment entry points read the Excel results workbook. Historical replays write to ignored `outputs/` paths and do not replace manuscript assets.
+```bash
+conda env create -f environment.yml
+conda activate rfoto-abc
+```
 
-## Reported revision protocol
+The experiments were designed for CPU execution. A GPU is not required.
 
-- Controlled groups: S2, S4, and S6; 20 fresh instances each; 320 and 1,000 FEs. Greedy initialization has eight methods and random initialization has four.
-- Frozen test: S1–S6; 20 independent instances each; five settings. Searches use 320 FEs and the rule uses one evaluation.
-- Total: 180 instances and 2,040 records, including 1,920 searches and 120 rules.
-- The initial population has 14 candidates and counts toward the FE budget.
-- Paired tests use a two-sided Wilcoxon normal approximation with numerical-zero tolerance `1e-12`. Holm correction covers the prespecified 84 controlled and 24 frozen-test contrasts. Pointwise bootstrap intervals use 10,000 paired resamples and seed 20260909.
-- Temperature 1.6 was selected before the fresh test using historical S4 exploration. Other optimizers were not evaluated at 1.6.
+## 2. Reproduction tiers
 
-## Historical protocols
+| Tier | Purpose | Command |
+|---|---|---|
+| Curated-data inspection | Use already packaged tables, raw CSVs, and figures. | No computation required. |
+| Package validation | Check required files and artifact counts. | `python experiments/check_package.py` |
+| Rebuild manifest | Refresh file list, sizes, and optional SHA-256 checksums. | `python experiments/refresh_manifest.py --hash` |
+| Rebuild figures/tables | Regenerate manuscript tables and figures from raw result CSV/JSON files. | `python experiments/analyze_and_plot.py` |
+| Rerun core experiments | Recompute Sections 4.7--4.18. | `python experiments/run_experiments.py` |
+| Rerun enhanced diagnostics | Recompute S2/S4, ablation-anomaly, warm-start, and Alibaba-mapping diagnostics. | `python experiments/enhanced_diagnostic_experiments.py` |
+| Rerun advanced comparison | Recompute Table 4-18 and Fig. 4-17. | `python experiments/run_advanced_algorithm_comparison.py --runs 8 --budget 320` |
 
-The main comparison uses 30 instances per scenario, with 500 FEs in S1–S3 and 375 FEs in S4–S6. The advanced comparison uses eight instances per scenario and 320 FEs. Ablation uses 20 S4 instances and 400 FEs. Sensitivity uses six repeats per setting and 280 FEs. Transfer uses 15 repeats per condition and 350 FEs. Scaling uses 10 repeats per size and 320 FEs. Rule methods use one evaluation.
+For a single experiment, use the numbered entry points or:
 
-The rolling experiment contains three independent 50-slot episodes. Episode-level means, rather than 150 correlated slots, determine the SD in Table 15. The raw dynamic label `Standard-ABC` invoked RFOTO cold-start optimization with another seed and is reported as `Cold-RFOTO (alternative seed)`; raw static Standard-ABC records are unaffected.
+```bash
+python experiments/run_single_experiment.py 4-14
+```
 
-## Integrity and interpretation
+## 3. Data regeneration
 
-- `tools/validate_release.py` verifies the 24 retained historical CSVs, confirms that `datas/` contains no JSON files, checks exact manuscript PDF hashes and PNG preview resolution, and validates the Table 5–15 workbook structure.
-- The per-run revision archive and frozen instances are not distributed in this streamlined repository.
-- Historical adapters and lite optimizers are not certified original-author implementations.
-- Common-weight rescoring does not remove the changed-search-objective confound in historical `-F` and `-RF` ablations.
-- Stored negative results and boundary cases remain part of the evidence package.
+Alibaba preprocessing uses only:
+
+- `datasets/compute_workload/alibaba_cluster_trace_v2018/raw/batch_task.tar.gz`
+- `datasets/compute_workload/alibaba_cluster_trace_v2018/raw/machine_meta.tar.gz`
+- `datasets/compute_workload/alibaba_cluster_trace_v2018/raw/machine_usage.tar.gz`
+
+Regenerate compact workload profiles:
+
+```bash
+python experiments/preprocess_alibaba.py
+```
+
+Regenerate wireless data:
+
+```bash
+python experiments/data_process/generate_wireless_dataset.py
+```
+
+Alibaba traces provide compute-load heterogeneity only. Wireless topology,
+large-scale loss, small-scale fading, blockage, and finite-retransmission
+success probabilities are simulated from the documented 3GPP/Rayleigh/Rician
+generator.
+
+## 4. Expected outputs
+
+Recomputed raw results are written to `process/results/` by the main scripts.
+Curated manuscript artifacts packaged for release are stored in:
+
+- `datas/raw_results/`
+- `datas/raw_tables/`
+- `datas/result_workbooks/`
+- `datas/4-1.xlsx` ... `datas/4-18.xlsx`
+- `images/png/`
+- `images/pdf/`
+
+The publication figure text is English. Chinese manuscript captions and Word
+documents are maintained outside this Git-style package.
+
+## 5. Validity and reporting boundary
+
+The package supports claims about RFOTO-ABC under Alibaba-workload-assisted
+MEC simulation with generated 3GPP-inspired wireless channels. It should not be
+reported as a measured real-world wireless MEC trace. Boundary cases, including
+S2/S4 rule-baseline advantages and the RFOTO-ABC-D ablation anomaly, are
+included intentionally to avoid selective reporting.

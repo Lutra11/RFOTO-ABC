@@ -28,8 +28,8 @@ except ImportError:
 
 
 CLASSIC_METAHEURISTICS = ["GA", "PSO", "DE"]
-RULE_BASELINES = ["Local-only", "Random-feasible", "Max-SINR", "Delay-Greedy", "Load-Aware", "Offload-then-Allocate"]
-ABC_FAMILY = ["RFOTO-ABC", "Standard-ABC", "Gbest-ABC", "MeABC"]
+RULE_BASELINES = ["Local-only", "Random-feasible", "Max-SINR", "Max-gain", "Delay-Greedy", "Load-Aware", "Offload-then-Allocate"]
+ABC_FAMILY = ["RFOTO-ABC", "Standard-ABC", "Gbest-ABC", "MeABC", "SRA-E-ABCO"]
 ALL_ALGORITHMS = ["RFOTO-ABC", "Standard-ABC"] + CLASSIC_METAHEURISTICS + ADVANCED_ALGORITHMS + RULE_BASELINES
 
 

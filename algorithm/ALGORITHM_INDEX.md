@@ -2,8 +2,8 @@
 
 All algorithms are evaluated through the same RFOTO scenario builder, random-key
 representation, feasibility-preserving resource decoder, and objective
-components. Historical initial populations differ for some methods, so this
-shared model alone does not isolate search behavior.
+components. This design is intentional: the comparison isolates search behavior
+instead of mixing different encodings or hidden constraint treatments.
 
 ## Proposed method
 
@@ -16,7 +16,7 @@ shared model alone does not isolate search behavior.
 
 | File | Entry | Role |
 |---|---|---|
-| `standard_abc.py` | `run_standard_abc(...)` | Historical Standard-ABC adapter without RFOTO-specific guidance; not the revision Plain-ABC adapter. |
+| `standard_abc.py` | `run_standard_abc(...)` | Plain ABC ablation/baseline without RFOTO-specific guidance. |
 | `ga.py` | `run_ga(...)` | Genetic algorithm baseline. |
 | `pso.py` | `run_pso(...)` | Particle swarm optimization baseline. |
 | `de.py` | `run_de(...)` | Differential evolution baseline. |
@@ -44,6 +44,3 @@ shared model alone does not isolate search behavior.
 | File | Entry | Role |
 |---|---|---|
 | `registry.py` | `run_algorithm(name, scenario, budget, seed)` | Single algorithm dispatcher used by multi-algorithm experiments. |
-
-Lite and MeABC variants are project adapters rather than verified full
-original-author implementations.

@@ -1,22 +1,29 @@
 cff-version: 1.2.0
-title: "RFOTO-ABC: Reliability- and fairness-aware task offloading and resource allocation in wireless edge computing"
-message: "Please cite this research software. The associated manuscript is in preparation; journal acceptance is not implied."
+title: "RFOTO-ABC: Reliability- and Fairness-Aware Task Offloading and Resource Allocation"
+message: "If you use this code or dataset package, please cite the associated manuscript and this repository."
 type: software
 authors:
-  - name: "YongLu"
-    affiliation: "Minzu University of China"
-    email: "2006153@muc.edu.cn"
-  - name: "Yaohuizhong"
-    affiliation: "Minzu University of China"
-  - name: "Yunfei Liu"
-    affiliation: "Minzu University of China"
-license: MIT
-version: "2.1.0"
-date-released: 2026-09-10
-repository-code: "https://github.com/Lutra11/RFOTO-ABC"
+  - family-names: "Author"
+    given-names: "RFOTO-ABC Research Team"
+abstract: "Research-code and data package for reliability- and fairness-aware mobile edge task offloading with artificial bee colony optimization, Alibaba Cluster Trace v2018 workload profiles, and 3GPP/Rayleigh/Rician wireless-channel simulations."
 keywords:
   - mobile edge computing
   - task offloading
   - artificial bee colony
   - reliability
   - fairness
+  - Alibaba Cluster Trace
+  - 3GPP channel simulation
+license: MIT
+version: "1.0.0"
+date-released: 2026-08-29
+repository-code: "https://example.com/rfoto-abc"
+preferred-citation:
+  type: article
+  title: "Reliability- and Fairness-Aware Task Offloading and Resource Allocation via RFOTO-ABC"
+  authors:
+    - family-names: "Author"
+      given-names: "RFOTO-ABC Research Team"
+  year: 2026
+  journal: "Telecommunication Systems"
+  notes: "Manuscript in preparation; replace this placeholder with the final bibliographic record after acceptance."

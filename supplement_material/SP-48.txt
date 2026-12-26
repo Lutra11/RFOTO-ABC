@@ -1,0 +1,67 @@
+r1c1 SRA-E-ABCO S1
+r1c1 SRA-E-ABCO S2
+r1c1 SRA-E-ABCO S3
+r1c1 SRA-E-ABCO S4
+r1c1 SRA-E-ABCO S5
+r1c1 SRA-E-ABCO S6
+saved C:\Project\RFOTO-ABC\RFOTO-ABC\git-content\datas\raw_results\exp509_r1c1_sra_e_abco.csv (120 rows)
+campaign complete in 17.2s
+r3c4 theta S1
+r3c4 theta S2
+r3c4 theta S3
+r3c4 theta S4
+r3c4 theta S5
+r3c4 theta S6
+r3c4 shared-decoder S1
+r3c4 shared-decoder S2
+r3c4 shared-decoder S3
+r3c4 shared-decoder S4
+r3c4 shared-decoder S5
+r3c4 shared-decoder S6
+saved C:\Project\RFOTO-ABC\RFOTO-ABC\git-content\datas\raw_results\exp504_r3c4_temperature_ext.csv (1800 rows)
+campaign complete in 489.8s
+r2c5 hetero S1 h=0.0
+r2c5 hetero S1 h=0.25
+r2c5 hetero S1 h=0.5
+r2c5 hetero S1 h=0.75
+r2c5 hetero S2 h=0.0
+r2c5 hetero S2 h=0.25
+r2c5 hetero S2 h=0.5
+r2c5 hetero S2 h=0.75
+r2c5 hetero S3 h=0.0
+r2c5 hetero S3 h=0.25
+r2c5 hetero S3 h=0.5
+r2c5 hetero S3 h=0.75
+r2c5 hetero S4 h=0.0
+r2c5 hetero S4 h=0.25
+r2c5 hetero S4 h=0.5
+r2c5 hetero S4 h=0.75
+r2c5 hetero S5 h=0.0
+r2c5 hetero S5 h=0.25
+r2c5 hetero S5 h=0.5
+r2c5 hetero S5 h=0.75
+r2c5 hetero S6 h=0.0
+r2c5 hetero S6 h=0.25
+r2c5 hetero S6 h=0.5
+r2c5 hetero S6 h=0.75
+saved C:\Project\RFOTO-ABC\RFOTO-ABC\git-content\datas\raw_results\exp505_r2c5_heterogeneity.csv (2880 rows)
+campaign complete in 598.1s
+r1c2 deadline x0.6
+r1c2 deadline x0.8
+r1c2 deadline x1.0
+r1c2 deadline x1.4
+r1c2 deadline x2.0
+r1c2 budget 50
+r1c2 budget 100
+r1c2 budget 200
+r1c2 budget 400
+r1c2 budget 800
+r1c2 scale n=50 m=5
+r1c2 scale n=100 m=5
+r1c2 scale n=200 m=10
+r1c2 warm-start hybrid budget 50
+r1c2 warm-start hybrid budget 100
+r1c2 warm-start hybrid budget 200
+r1c2 warm-start hybrid budget 400
+saved C:\Project\RFOTO-ABC\RFOTO-ABC\git-content\datas\raw_results\exp506_r1c2_boundary_scan.csv (600 rows)
+campaign complete in 96.5s

@@ -1,31 +1,85 @@
-# Data and implementation codebook
+# RFOTO-ABC package codebook
 
-All composite objectives are minimized. Raw rates are fractions in [0,1] unless the column explicitly ends in `pct` or `percent`. Delay is in seconds, terminal energy in joules, bandwidth in Hz and CPU in cycles/s. `run` identifies a paired task/channel instance and one optimization seed, not a repeated evaluation of identical data. The two controlled budgets reuse instances.
+This codebook defines the data fields, algorithm identifiers, and result-file
+conventions used throughout the RFOTO-ABC source and data package.
 
-| Field | Actual implementation meaning |
+## Package-level conventions
+
+| Convention | Meaning |
 |---|---|
-| `objective` | Dot product of five normalized components and the run's objective weights |
-| `t_hat`, `e_hat` | Normalized delay and terminal energy terms |
-| `r_hat`, `link_failure_rate` | Mean modeled residual failure probability, `mean(1-reliability)`; not threshold-violation frequency |
-| `v_hat` | Normalized deadline-violation penalty |
-| `fairness_loss` | `1-jain` for service utilities |
-| `success_rate` | Fraction with deadline violation <=1e-12; not empirical packet-delivery success |
-| `violation_rate` | Fraction with deadline violation >1e-12 |
-| `reliability_mean` | Mean finite-retransmission success probability |
-| `feasible` | Reliability-threshold flag in the core; revision runner separately asserts capacity constraints |
-| `evaluations` | Actual objective evaluations; includes initialization; rule baseline uses one |
-| `initial_objective` | Best decoded objective in the initial candidate population |
-| `population_sha256` | Hash of assignment, bandwidth-key and CPU-key arrays |
-| `initial_to_final_gain_pct` | 100 × (initial best − final best) / initial best |
-| `scout_count`, `accepted_neighbors` | Adapter diagnostics; -1 means unavailable for that method, not a negative count |
-| `mean_relative_gain_pct` | Mean over paired instances of 100 × (comparator − reference) / comparator |
-| `ci_low_pct`, `ci_high_pct` | Pointwise paired bootstrap 95% interval for that mean relative gain |
-| `p_raw`, `p_holm` | Two-sided paired p value and prespecified family-wise Holm adjustment |
-| `wins`, `ties`, `losses` | Paired reference versus comparator outcomes; numerical zero tolerance 1e-12 |
-| `unique_best`, `tied_best`, `not_best` | Corrected historical multi-method best counts; each row sums to 48 |
+| Lower objective is better | All composite objectives are minimization targets. |
+| Scenario labels | `S0` is the small-scale reference; `S1`--`S6` are the main static/dynamic experimental scenarios. |
+| Run labels | `run` indexes independent random seeds under the same scenario and algorithm. |
+| Evaluation budget | `evaluations` records the objective-function evaluations consumed by metaheuristic methods; rule baselines may use deterministic or nearly deterministic construction. |
+| Units | Delay is in seconds, energy is in joules, bandwidth is in Hz, CPU is in cycles/s, channel quantities are linear unless suffixed by `_db`. |
+| Randomness | Main scripts use fixed seed blocks documented in each experiment file. |
 
-`RFOTO-ABC-T16` changes both resource temperatures to 1.6. `Plain-ABC` disables three search-guidance operations, while the decoder and reliability filtering remain shared. `No-risk-sampling` removes task-risk bias but not the feasibility filter. `Uniform-allocation` keeps the original encoding and feasibility repair but changes the resource decoder, including its initial objective.
+## Algorithm identifiers
 
-The historical `Standard-ABC` label is an adapter and is not interchangeable with the revision `Plain-ABC`. Historical `Max-SINR` uses channel-gain ranking. Historical OOD labels describe observed-state interventions as detailed in `REPRODUCIBILITY.md`. `additional_blockage_probability` in the historical stress CSV is an intervention level controlling probability scaling and channel loss, not a separate unobserved blockage draw.
+| Identifier | Role |
+|---|---|
+| `RFOTO-ABC` | Proposed reliability- and fairness-aware artificial bee colony method. |
+| `Standard-ABC` | Basic ABC without RFOTO reliability guidance, fairness-aware selection, greedy initialization, or directed scout behavior. |
+| `GA`, `PSO`, `DE` | Classical population-based metaheuristic baselines implemented with the same random-key encoding and decoder. |
+| `Gbest-ABC`, `MeABC` | ABC-family advanced baselines. |
+| `JADE`, `LSHADE-lite` | Adaptive differential-evolution baselines. |
+| `CMAES-lite` | Diagonal covariance evolution strategy baseline for bounded random keys. |
+| `GWO` | Grey wolf optimizer baseline adapted to the RFOTO random-key space. |
+| `Local-only` | Rule baseline that executes all tasks locally. |
+| `Random-feasible` | Rule baseline using random feasible offloading and allocation. |
+| `Max-SINR` | Rule baseline that prefers servers with stronger radio links. |
+| `Delay-Greedy` | Rule baseline that greedily reduces delay. |
+| `Load-Aware` | Rule baseline that balances server load. |
+| `Offload-then-Allocate` | Rule baseline that aggressively offloads first and then allocates resources. |
 
-Input-array locations, provenance and setup are documented in the single [dataset guide](datasets/DATASET.md). Manuscript Tables 5–15 are consolidated in [datas/RFOTO_ABC_Results.xlsx](datas/RFOTO_ABC_Results.xlsx).
+## Core result fields
+
+| Field | Definition |
+|---|---|
+| `scenario` | Scenario identifier or scenario family. |
+| `run` | Independent run index. |
+| `algorithm` | Algorithm or baseline name. |
+| `objective` | Weighted composite minimization objective. |
+| `delay_mean_s` | Mean task completion delay. |
+| `delay_p95_s` | 95th percentile task completion delay. |
+| `energy_mean_j` | Mean device-side energy consumption. |
+| `success_rate` | Fraction of tasks satisfying the service/reliability condition used by the decoder. |
+| `violation_rate` | Fraction of tasks with deadline/SLA violation. |
+| `violation_mean` | Mean normalized violation magnitude. |
+| `reliability_mean` | Mean finite-retransmission success probability. |
+| `link_failure_rate` | Fraction of selected offloaded links failing the reliability threshold. |
+| `attempts_mean` | Mean number of transmission attempts under the finite-retransmission model. |
+| `jain` | Jain fairness index of task utility. |
+| `utility_p05` | 5th percentile service utility. |
+| `utility_min` | Minimum service utility. |
+| `utility_cv` | Coefficient of variation of service utility. |
+| `offload_rate` | Fraction of tasks assigned to edge servers. |
+| `runtime_s` | Wall-clock runtime in seconds on the reported CPU environment. |
+| `evaluations` | Number of objective evaluations consumed by the optimizer. |
+
+## Experiment-specific fields
+
+| Field | Used in | Definition |
+|---|---|---|
+| `reference_objective` | `exp47_small_reference.csv` | Best observed high-budget or compared-run objective used as a small-scale reference. |
+| `reference_gap_percent` | `exp47_small_reference.csv` | Percentage gap to the best observed reference. |
+| `fe` | convergence traces | Objective-evaluation counter. |
+| `additional_blockage_probability` | reliability stress | Extra blockage probability applied to the S4 channel model. |
+| `w_fairness` | fairness trade-off | Objective weight assigned to the fairness-loss term. |
+| `bandwidth_scale`, `cpu_scale` | resource scarcity | Multipliers applied to available wireless bandwidth and edge CPU. |
+| `n_users`, `n_servers` | scalability | Scenario scale used in the synthetic MEC instance. |
+| `parameter`, `value` | sensitivity | RFOTO-ABC parameter perturbed in one-factor sensitivity analysis. |
+| `episode`, `slot`, `load_state`, `active_users` | dynamic experiment | Rolling dynamic-arrival state descriptors. |
+| `assignment_changes` | dynamic experiment | Number of task assignments changed from the previous warm-start state. |
+| `ood_case` | OOD robustness | Distribution-shift condition. |
+| `p_raw`, `p_holm` | statistical tests | Raw and Holm-adjusted p-values. |
+| `a12_rfoto_smaller` | statistical tests | Vargha--Delaney effect size; values above 0.5 favor lower RFOTO-ABC objective. |
+| `gap_to_best_pct` | advanced comparison | Mean objective gap relative to the best algorithm in Table 4-18. |
+
+## Dataset array conventions
+
+See also:
+
+- `datasets/processed/CODEBOOK.md` for Alibaba-derived workload profiles.
+- `datasets/wireless_channel/generated_v1/CODEBOOK.md` for generated wireless-channel arrays.
+- `datas/DATA_DICTIONARY.md` for result-file level mappings.

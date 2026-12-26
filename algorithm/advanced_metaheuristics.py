@@ -60,6 +60,7 @@ ADVANCED_ALGORITHMS = [
     "LSHADE-lite",
     "CMAES-lite",
     "GWO",
+    "SRA-E-ABCO",
 ]
 
 
@@ -494,6 +495,122 @@ RUNNERS: dict[str, Callable[[dict, int, int], RunResult]] = {
     "CMAES-lite": run_cmaes_lite,
     "GWO": run_gwo,
 }
+
+
+def _tent_map(x: np.ndarray, iterations: int = 1) -> np.ndarray:
+    """Tent chaotic map; numerically safe variant avoiding the fixed point 0."""
+    for _ in range(iterations):
+        x = np.where(x < 0.5, 2.0 * x, 2.0 * (1.0 - np.clip(x, 0.0, 1.0)))
+        x = np.clip(x, 1e-9, 1.0 - 1e-9)
+    return x
+
+
+def run_sra_e_abco(s: dict, budget: int, seed: int, pop_size: int = 20, limit: int = 25) -> RunResult:
+    """SRA-E-ABCO adaptation (revision R1C1 strong baseline).
+
+    Follows the published design adapted to this decoder: (i) service-prior
+    initialization -- each task starts at the server with the best historical
+    service record, proxied here by link reliability at reference bandwidth;
+    (ii) Tent-map chaotic search around the prior when abandoned; (iii)
+    tournament onlooker selection; (iv) equal bandwidth sharing (uniform
+    resource allocation) as in the original system model, so the optimizer
+    searches assignments only.
+    """
+    started = time.perf_counter()
+    rng = np.random.default_rng(seed)
+    n, m = s["n"], s["m"]
+    pop_size = max(4, min(pop_size, budget))
+
+    # service-prior initialization: best-reliability server per task
+    b_ref = np.broadcast_to(s["B"][None, :] / max(n / m, 1.0), (n, m))
+    try:
+        from .rfoto_core import interpolate_q  # package import
+    except ImportError:
+        from rfoto_core import interpolate_q  # script/debug import
+    q = interpolate_q(s, np.maximum(b_ref, s["b_min"]))
+    rho = 1.0 - (1.0 - q) ** s["K"][:, None]
+    prior_server = np.argmax(rho, axis=1)
+    prior_ok = np.any(rho >= s["rho_min"][:, None], axis=1)
+    prior = np.where(prior_ok, prior_server + 1, 0)
+
+    def _chaotic_jitter(assign: np.ndarray, rng: np.random.default_rng, strength: float) -> np.ndarray:
+        out = assign.copy()
+        chaos = _tent_map(rng.random(n))
+        flip = chaos < strength
+        out[flip] = rng.integers(0, m + 1, int(np.sum(flip)))
+        return out
+
+    pop: list[EvalRecord] = []
+    # one exact prior individual, rest are chaotic perturbations of it
+    base_assign = prior
+    pop.append(_evaluate(s, _clip(encode_candidate(Candidate(base_assign.copy(), np.zeros(n), np.zeros(n)), m), s)))
+    while len(pop) < pop_size:
+        strength = rng.uniform(0.05, 0.4)
+        assign = _chaotic_jitter(base_assign, rng, strength)
+        keys = rng.normal(0, 1, (2, n))
+        z = _clip(encode_candidate(Candidate(assign, keys[0], keys[1]), m), s)
+        pop.append(_evaluate(s, z))
+    fe = len(pop)
+    best = _best(pop)
+    trials = np.zeros(pop_size, dtype=int)
+    trace_fe, trace_obj = [fe], [best.objective]
+
+    # uniform bandwidth sharing as in the original SRA-E-ABCO model
+    _mode = "uniform"
+
+    while fe < budget:
+        # employed phase: perturb one task toward its service-prior server
+        i = int(rng.integers(0, pop_size))
+        z = pop[i].z.copy()
+        nvar = len(z)
+        j = int(rng.integers(0, nvar))
+        if j < n and rng.random() < 0.5:
+            # bias toward the prior server of that task
+            target = prior[j] / (m + 1)
+            z[j] = z[j] + 0.7 * (target - z[j]) + rng.normal(0, 0.05)
+        else:
+            z[j] += rng.normal(0, 0.25)
+        z = _clip(z, s)
+        cand = decode_vector(z, s)
+        sol = decode_candidate(s, cand, _mode)
+        fe += 1
+        if sol.objective < pop[i].objective:
+            pop[i] = EvalRecord(z, cand, sol); trials[i] = 0
+        else:
+            trials[i] += 1
+        # onlooker phase: tournament selection of two, exploit the better
+        a, b = (int(rng.integers(0, pop_size)) for _ in range(2))
+        src = pop[a] if pop[a].objective <= pop[b].objective else pop[b]
+        dst = a if src is pop[a] else b
+        z2 = src.z.copy()
+        k = int(rng.integers(0, nvar))
+        z2[k] += rng.normal(0, 0.3)
+        z2 = _clip(z2, s)
+        cand2 = decode_vector(z2, s)
+        sol2 = decode_candidate(s, cand2, _mode)
+        fe += 1 if fe < budget else 0
+        if fe < budget:
+            pass
+        if sol2.objective < src.objective:
+            pop[dst] = EvalRecord(z2, cand2, sol2); trials[dst] = 0
+        else:
+            trials[dst] += 1
+        # scout phase: Tent-map reinitialization when abandoned
+        for idx in range(pop_size):
+            if trials[idx] >= limit and fe < budget:
+                chaos = _tent_map(rng.random(nvar))
+                z3 = np.where(rng.random(nvar) < 0.3, chaos * 2 - 1, pop[idx].z)
+                z3 = _clip(z3, s)
+                cand3 = decode_vector(z3, s)
+                sol3 = decode_candidate(s, cand3, _mode)
+                pop[idx] = EvalRecord(z3, cand3, sol3); trials[idx] = 0
+                fe += 1
+        best = _best(pop)
+        _trace_append(trace_fe, trace_obj, fe, best.objective)
+    return _result("SRA-E-ABCO", best, trace_fe, trace_obj, fe, started)
+
+
+RUNNERS["SRA-E-ABCO"] = run_sra_e_abco
 
 
 def run_advanced_algorithm(name: str, s: dict, budget: int, seed: int) -> RunResult:

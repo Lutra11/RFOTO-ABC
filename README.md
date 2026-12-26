@@ -1,79 +1,64 @@
+<div align="center">
+
 # RFOTO-ABC
 
-Reliability- and fairness-aware task offloading and resource allocation for wireless edge computing.
+**Reliability- and Fairness-Aware Task Offloading and Resource Allocation with Artificial Bee Colony Optimization**
 
-This repository contains the implementation, recorded experimental evidence, manuscript data tables, and publication figures for the English LaTeX manuscript revised on **10 September 2026**. The manuscript is in preparation; acceptance or publication by *Telecommunication Systems* is not claimed.
+</div>
 
-![RFOTO-ABC system and solution framework](images/png/Framework.png)
+RFOTO-ABC jointly optimizes execution locations, bandwidth shares, and CPU shares in mobile edge computing, combining finite-retransmission reliability, deadline penalties, terminal energy, and service-utility fairness.
 
-## What the study evaluates
+This repository contains the **reproducible code, raw per-run data, supplementary material, and all 14 figures** for the revised manuscript (Telecommunication Systems major revision, December 2026).
 
-RFOTO-ABC jointly selects execution locations, bandwidth shares, and CPU shares. The model combines finite-retransmission reliability, deadline penalties, terminal energy, and service-utility fairness. The optimizer uses feasible construction, capacity-preserving decoding, reliability-based fallback, and finite-budget artificial bee colony search.
+![Framework](images/png/Framework.png)
 
-| Main finding | Evidence | Boundary |
-|---|---|---|
-| RFOTO-ABC has the lowest mean objective in four of six main scenarios | 30 runs per scenario in Table 5 and Figure 3 | Two-stage allocation is lower in S2 and S4 |
-| Search improves strong identical initial populations | 20 paired instances in S2, S4, and S6; 320 and 1,000 FEs | The advantage is not universal under fully random initialization |
-| Resource-share concentration materially affects the objective | Equal-share intervention and temperature sensitivity | Allocation changes multiple objective components and is not an isolated optimizer effect |
-| Prespecified temperature 1.6 reduces the paired objective by 6.89–9.38% | Six independent test groups; 20 paired instances per group | Other optimizers were not tested at temperature 1.6 |
-| Warm starts do not show stable benefit in the recorded rolling test | Three independent 50-slot episodes | The dynamic test is small and uses simulated channels |
+## Results at a glance
+
+![Main comparison](images/png/Fig02_Main_Comparison.png)
+
+Across six workload scenarios (S1–S6, 20 paired runs each), RFOTO-ABC achieves the best mean objective in **all six scenarios** against 11 optimizers, with a **97.9% paired win rate** (705/720) and Holm-corrected significance versus every baseline.
+
+![Advanced comparison](images/png/Fig03_Advanced_Comparison_a_Replaced.png)
+
+Against advanced metaheuristics (JADE, LSHADE-lite, CMAES-lite, GWO, Gbest-ABC, MeABC, DE, GA, PSO), RFOTO-ABC keeps the top Friedman rank under identical budgets and matched initializations.
+
+![Parameter sensitivity](images/png/Fig07_Parameter_Sensitivity.png)
+
+![Dynamic warm start](images/png/Fig13_Dynamic_Warm_Start.png)
 
 ## Repository structure
 
-```text
-algorithm/       RFOTO-ABC, comparison optimizers, decoder, and model
-experiments/     Four public result-table entry points and experiment code
-datas/           One Excel workbook and 24 historical CSV files
-datasets/        External dataset download and setup guide only
-images/pdf/      Fourteen exact vector figures used by the English manuscript
-images/png/      Matching GitHub previews
-tools/           Validation, replay, table export, and figure regeneration
-docs/            Manuscript-to-repository alignment and reporting boundaries
 ```
-
-Large dataset payloads are intentionally stored outside Git. Download them from the location in [DATASET.md](datasets/DATASET.md) and place the `datasets/` directory next to this repository. In the author's workspace, the relationship is:
-
-```text
-C:\RFOTO-ABC\
-├── git-content\   # this repository
-└── datasets\      # external data package
+algorithm/            RFOTO-ABC, baselines, decoder, and model
+experiments/          Numbered entry points + revision campaign code (20-run, matched)
+datas/raw_results/    Frozen per-run CSVs for every experiment
+supplement_material/ SP-1 … SP-49: complete supplementary data package
+images/               14 manuscript figures (pdf + png)
+datasets/             Alibaba workload + wireless channel setup guide
+tools/                Validation, replay, table export, figure regeneration
+docs/                 Manuscript alignment and reporting boundaries
 ```
-
-Set `RFOTO_DATASETS_DIR` only when the external data is stored elsewhere.
 
 ## Quick start
 
-Python 3.12 is recommended.
-
 ```bash
-python -m pip install -r requirements.txt
-python tools/validate_release.py
-python experiments/01_comparison.py
-python experiments/02_ablation.py
-python experiments/03_sensitivity.py
-python experiments/04_generalization.py
+pip install -r requirements.txt
+python experiments/run_single_experiment.py 4-8   # main comparison, S1-S6
 ```
 
-The experiment entry points print the corresponding worksheets from `datas/RFOTO_ABC_Results.xlsx`. Historical protocols can be replayed separately with `tools/historical_replay.py`.
-
-See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for protocols, budgets, statistics, and integrity checks.
-
-## Figures and manuscript data
-
-The current English manuscript uses one framework figure and thirteen experimental figures. The exact PDFs and matching PNG previews are indexed in [images/README.md](images/README.md). Figure 3 contains the updated main-comparison panel scaling requested on 10 September 2026.
-
-![Prespecified temperature comparison](images/png/Fig08_Prespecified_Temperature.png)
-
-Manuscript Tables 5–15 are consolidated in the single Excel workbook [`datas/RFOTO_ABC_Results.xlsx`](datas/RFOTO_ABC_Results.xlsx). Each table has its own worksheet with a white background and black text. Tables 1–4 contain literature, notation, scenario, and parameter information and are not duplicated here.
+- **Per-figure plotting data**: `supplement_material/` (SP-1 … SP-49, see its README)
+- **Reproduction protocol**: [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
+- **Data dictionary**: [datas/DATA_DICTIONARY.md](datas/DATA_DICTIONARY.md)
+- **Package validation**: `python tools/validate_release.py`
 
 ## Reproducibility boundaries
 
-- Alibaba Cluster Trace v2018 supplies workload-derived profiles; wireless channels are simulated rather than measured MEC traces.
-- Historical and revision experiments use different sample sizes and evaluation budgets. Overlapping summaries do not create additional independent experiments.
-- Several comparison algorithms are documented project adapters, not certified reproductions of their original authors' implementations.
-- The retained advanced-comparison Figure 4 panel and Table 6 aggregates require the source-record reconciliation noted in [docs/README.md](docs/README.md).
-- Funding, competing interests, and individual author contributions remain author-confirmation items in the manuscript.
+- Alibaba Cluster Trace v2018 supplies workload profiles; wireless channels are 3GPP-inspired simulations, not measured MEC traces.
+- Revision campaigns use 20 paired runs at 320/1000-FE budgets; historical experiments used 8–15 runs at 500 FE. Overlapping summaries do not create additional independent experiments.
+- Tables 7/9/11/13 (new-instance campaigns) are published as frozen table numbers; their per-run CSVs were never stored (see `supplement_material/README.md`).
+- Several baselines are documented project adapters, not certified reproductions of their original authors' implementations.
+- Funding, competing interests, and author contributions remain author-confirmation items.
 
 ## Citation and license
 
-See [CITATION.cff](CITATION.cff) for software citation metadata. Project code is released under the MIT License; third-party datasets, standards, and dependencies retain their own terms as described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Code is released under the **MIT License** ([LICENSE](LICENSE)); see [CITATION.cff](CITATION.cff) for citation metadata and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dataset terms.

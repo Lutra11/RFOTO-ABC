@@ -1,0 +1,37 @@
+intervention,scenario,FE_budget,mean_objective
+Full method,S2,320,0.1974
+Full method,S4,320,0.2955
+Full method,S6,320,0.3751
+Full method,S2,1000,0.1881
+Full method,S4,1000,0.2934
+Full method,S6,1000,0.3713
+No-risk-sampling,S2,320,0.2022
+No-risk-sampling,S4,320,0.2995
+No-risk-sampling,S6,320,0.3777
+No-risk-sampling,S2,1000,0.1923
+No-risk-sampling,S4,1000,0.2941
+No-risk-sampling,S6,1000,0.3744
+No-fair-selection,S2,320,0.1970
+No-fair-selection,S4,320,0.2972
+No-fair-selection,S6,320,0.3750
+No-fair-selection,S2,1000,0.1880
+No-fair-selection,S4,1000,0.2917
+No-fair-selection,S6,1000,0.3706
+Random-scout,S2,320,0.1974
+Random-scout,S4,320,0.2955
+Random-scout,S6,320,0.3751
+Random-scout,S2,1000,0.1880
+Random-scout,S4,1000,0.2932
+Random-scout,S6,1000,0.3712
+Equal shares + repair,S2,320,0.1755
+Equal shares + repair,S4,320,0.2749
+Equal shares + repair,S6,320,0.3483
+Equal shares + repair,S2,1000,0.1743
+Equal shares + repair,S4,1000,0.2728
+Equal shares + repair,S6,1000,0.3464
+All three search guides disabled,S2,320,0.2028
+All three search guides disabled,S4,320,0.3009
+All three search guides disabled,S6,320,0.3777
+All three search guides disabled,S2,1000,0.1935
+All three search guides disabled,S4,1000,0.2932
+All three search guides disabled,S6,1000,0.3753

@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import math
-import os
 import time
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -15,11 +14,8 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASETS_ROOT = Path(
-    os.environ.get("RFOTO_DATASETS_DIR", ROOT.parent / "datasets")
-).expanduser().resolve()
-WIRELESS_ROOT = DATASETS_ROOT / "wireless_channel" / "generated_v1"
-WORKLOAD_PROFILE = DATASETS_ROOT / "processed" / "alibaba_workload_profiles.npz"
+WIRELESS_ROOT = ROOT / "datasets" / "wireless_channel" / "generated_v1"
+WORKLOAD_PROFILE = ROOT / "datasets" / "processed" / "alibaba_workload_profiles.npz"
 NOISE_PSD_W_HZ = 10.0 ** ((-174.0 + 7.0 - 30.0) / 10.0)
 
 DEFAULT_WEIGHTS = np.asarray([0.25, 0.15, 0.20, 0.25, 0.15], dtype=np.float64)
@@ -82,15 +78,18 @@ class AlgorithmConfig:
     constraint_decoder: bool = True
     greedy_initialization: bool = True
     directed_scout: bool = True
+    # Component switches for additive ablation (R1C1). When False, the
+    # reliability-repair loop in decode_candidate returns assignments without
+    # falling back to local execution for infeasible links.
+    local_fallback: bool = True
 
 
 @lru_cache(maxsize=16)
-def _load_wireless(scenario: str, dynamic: bool = False) -> dict[str, np.ndarray]:
-    path = (
-        WIRELESS_ROOT / "dynamic" / "s6_dynamic.npz"
-        if dynamic
-        else WIRELESS_ROOT / "static" / f"{scenario.lower()}_static.npz"
-    )
+def _load_wireless(scenario: str, dynamic: bool = False, dynamic_root: str | None = None) -> dict[str, np.ndarray]:
+    if dynamic:
+        path = Path(dynamic_root or WIRELESS_ROOT) / "dynamic" / "s6_dynamic.npz"
+    else:
+        path = WIRELESS_ROOT / "static" / f"{scenario.lower()}_static.npz"
     with np.load(path, allow_pickle=False) as data:
         return {key: data[key] for key in data.files}
 
@@ -107,8 +106,9 @@ def _extract_channel(
     n_users: int | None = None,
     n_servers: int | None = None,
     dynamic: tuple[int, int] | None = None,
+    dynamic_root: str | None = None,
 ) -> dict[str, np.ndarray]:
-    data = _load_wireless(scenario, dynamic is not None)
+    data = _load_wireless(scenario, dynamic is not None, dynamic_root)
     if dynamic is None:
         prefix = (instance % data["distance_2d_m"].shape[0],)
     else:
@@ -145,9 +145,14 @@ def build_scenario(
     q_scale: float = 1.0,
     channel_loss_db: float = 0.0,
     weights: np.ndarray | None = None,
+    cpu_heterogeneity: float = 0.0,
+    xi_cap: float | None = None,
+    dynamic_root: str | None = None,
+    queue_delay_scale: float = 1.0,
+    interference_scale: float = 1.0,
 ) -> dict[str, Any]:
     rng = np.random.default_rng(seed)
-    channel = _extract_channel(scenario, instance, n_users, n_servers, dynamic)
+    channel = _extract_channel(scenario, instance, n_users, n_servers, dynamic, dynamic_root)
     if task_user_ids is not None:
         ids = np.asarray(task_user_ids, dtype=int)
         for key in ("q_grid", "channel_gain", "interference_w", "distance_m", "blocked", "effective_los"):
@@ -178,12 +183,20 @@ def build_scenario(
     cpu_pick = rng.choice(cpu_profile, size=m, replace=True)
     util_pick = rng.choice(util_profile, size=m, replace=True)
     server_cpu_hz = np.clip(10.0e9 + (cpu_pick / max(np.quantile(cpu_profile, 0.95), 1.0)) * 90.0e9, 10e9, 100e9)
+    if cpu_heterogeneity > 0.0:
+        # R2C5: explicit server CPU-capacity heterogeneity. h=0 keeps the
+        # workload-derived capacities; h>0 spreads them geometrically around the
+        # same mean, with ratio max/min = (1+h)/(1-h).
+        spread = rng.uniform(1.0 - cpu_heterogeneity, 1.0 + cpu_heterogeneity, m)
+        spread *= m / np.sum(spread)  # preserve mean capacity
+        server_cpu_hz = server_cpu_hz * spread
     server_cpu_hz *= cpu_scale
     server_bandwidth_hz = rng.uniform(10.0e6, 40.0e6, m) * bandwidth_scale
-    queue_delay_s = 0.005 + 0.30 * (np.clip(util_pick, 0, 100) / 100.0) ** 2
+    queue_delay_s = (0.005 + 0.30 * (np.clip(util_pick, 0, 100) / 100.0) ** 2) * queue_delay_scale
 
     channel["q_grid"] = np.clip(channel["q_grid"] * q_scale, 0.0, 1.0)
     channel["channel_gain"] *= 10.0 ** (-channel_loss_db / 10.0)
+    channel["interference_w"] = channel["interference_w"] * interference_scale
     return {
         "id": f"{scenario}-i{instance}-seed{seed}",
         "scenario": scenario,
@@ -211,6 +224,7 @@ def build_scenario(
         "F": server_cpu_hz,
         "queue_delay": queue_delay_s,
         "weights": (DEFAULT_WEIGHTS if weights is None else np.asarray(weights, dtype=np.float64)),
+        "xi_cap": xi_cap,
         "b_min": 0.10e6,
         "f_min": 0.20e9,
         "theta_b": 0.8,
@@ -322,6 +336,10 @@ def decode_candidate(
         energy[off] = s["p_tx"][off] * tx_delay
 
     violation = np.maximum(delay - s["tau"], 0.0) / s["tau"]
+    if s.get("xi_cap") is not None:
+        # R1C3: optional truncation of the relative deadline-violation term.
+        # Default (None) keeps the unbounded definition used in the manuscript.
+        violation = np.minimum(violation, float(s["xi_cap"]))
     utility = rho * np.minimum(1.0, s["tau"] / np.maximum(delay, 1e-12))
     jain = float(np.sum(utility) ** 2 / (n*np.sum(utility**2) + 1e-12))
     normalized_weight = s["omega"] / np.sum(s["omega"])
@@ -437,7 +455,7 @@ def run_rfoto_abc(s, budget, seed, cfg=None, algorithm="RFOTO-ABC", warm_candida
             c = random_candidate(s, rng)
         population.append(c)
     resource_mode = "softmax" if cfg.constraint_decoder else "uniform"
-    solutions = [decode_candidate(s, c, resource_mode) for c in population]
+    solutions = [decode_candidate(s, c, resource_mode, enforce_reliability=cfg.local_fallback) for c in population]
     fe = len(solutions)
     trials = np.zeros(pop_size, dtype=int)
     best_idx = int(np.argmin([x.objective for x in solutions]))
@@ -451,7 +469,7 @@ def run_rfoto_abc(s, budget, seed, cfg=None, algorithm="RFOTO-ABC", warm_candida
         score = np.exp(-2.0*ranks/max(pop_size-1,1) + (cfg.fairness_strength*fair if cfg.fairness_guidance and full else 0))
         idx = int(rng.choice(pop_size, p=score/score.sum())) if fe % 2 else int((fe//2) % pop_size)
         neighbor = mutate_candidate(s, population[idx], solutions[idx], rng, cfg, full)
-        new_sol = decode_candidate(s, neighbor, resource_mode)
+        new_sol = decode_candidate(s, neighbor, resource_mode, enforce_reliability=cfg.local_fallback)
         fe += 1
         if new_sol.objective < solutions[idx].objective:
             population[idx], solutions[idx], trials[idx] = neighbor, new_sol, 0
@@ -468,7 +486,7 @@ def run_rfoto_abc(s, budget, seed, cfg=None, algorithm="RFOTO-ABC", warm_candida
             else:
                 scout = random_candidate(s, rng)
             population[idx] = scout
-            solutions[idx] = decode_candidate(s, scout, resource_mode)
+            solutions[idx] = decode_candidate(s, scout, resource_mode, enforce_reliability=cfg.local_fallback)
             trials[idx] = 0
             fe += 1
         current = int(np.argmin([x.objective for x in solutions]))
@@ -532,12 +550,15 @@ def run_rule(s, algorithm, seed=0):
     start=time.perf_counter(); rng=np.random.default_rng(seed)
     if algorithm=="Local-only": c=Candidate(np.zeros(s["n"],int),np.zeros(s["n"]),np.zeros(s["n"])); mode="uniform"
     elif algorithm=="Random-feasible": c=random_candidate(s,rng); mode="softmax"
-    elif algorithm=="Max-SINR": c=greedy_candidate(s,"sinr"); mode="uniform"
+    elif algorithm in ("Max-SINR","Max-gain"): c=greedy_candidate(s,"sinr"); mode="uniform"
     elif algorithm=="Delay-Greedy": c=greedy_candidate(s,"delay"); mode="softmax"
     elif algorithm=="Load-Aware": c=greedy_candidate(s,"load"); mode="softmax"
     elif algorithm=="Offload-then-Allocate": c=greedy_candidate(s,"delay"); mode="uniform"
     else: raise ValueError(algorithm)
-    sol=decode_candidate(s,c,mode); return RunResult(algorithm,c,sol,np.asarray([1]),np.asarray([sol.objective]),1,time.perf_counter()-start)
+    # canonical label: this rule selects the server with the largest channel
+    # gain (not the SINR after bandwidth allocation), so report Max-gain
+    label = "Max-gain" if algorithm in ("Max-SINR","Max-gain") else algorithm
+    sol=decode_candidate(s,c,mode); return RunResult(label,c,sol,np.asarray([1]),np.asarray([sol.objective]),1,time.perf_counter()-start)
 
 
 def metrics_record(result: RunResult, scenario: str, run: int, extra: dict[str,Any]|None=None):

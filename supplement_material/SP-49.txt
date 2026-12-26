@@ -1,0 +1,8 @@
+r1c3 weights S1
+r1c3 weights S2
+r1c3 weights S3
+r1c3 weights S4
+r1c3 weights S5
+r1c3 weights S6
+saved C:\Project\RFOTO-ABC\RFOTO-ABC\git-content\datas\raw_results\exp503_r1c3_weight_sensitivity.csv (9120 rows)
+campaign complete in 1972.1s

@@ -1,0 +1,6 @@
+﻿验证对象,Alibaba字段,映射状态,源分布P10/P50/P90,生成分布P10/P50/P90,单位,解释边界
+Task compute demand,"batch_task(plan_cpu, duration) -> compute_cycles",directly sampled,0.52/1.45/3.61,0.52/1.45/3.58,Gcycles,Generated CPU demand inherits the empirical Alibaba-derived compute-cycle pool.
+Server background load,machine_usage.cpu_util_percent,directly sampled and mapped to queue delay,15.00/36.00/58.00,8.63/43.88/99.08,"source: %, generated: ms",Alibaba CPU-utilization heterogeneity is converted to edge-server queue delay.
+Task input size,conditioned on compute_cycles,conditional synthetic,—,1.52/2.94/5.55,Mbits,Input size is generated conditionally from compute intensity rather than directly observed in Alibaba.
+Deadline,conditioned on compute_cycles,conditional synthetic,—,0.51/0.96/1.45,s,Deadline is scenario-generated from compute intensity; it is not an Alibaba trace field.
+Task population / arrival intensity,batch_task.start_time_s and instance_num,scenario-controlled; empirically checked,27.00/46.00/76.00,50.00/150.00/200.00,counts,Main experiments control wireless-snapshot task counts; Alibaba arrival times are retained for a boundary check.
