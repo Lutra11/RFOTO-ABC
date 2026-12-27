@@ -1,64 +1,74 @@
-# Experiment code mapping
+# Experiments
 
-This folder stores all reproducibility scripts for the RFOTO-ABC experiments.
-The numbered scripts mirror the manuscript/table numbering, while the full
-suite scripts can regenerate larger groups of outputs.
+Eighteen numbered experiment files, plus three shared folders:
 
-| Entry | Description |
+| Folder / file | What it is |
 |---|---|
-| `4-7_small_reference.py` ... `4-18_statistics.py` | Numbered main-experiment entry points corresponding to manuscript Sections 4.7--4.18. |
-| `4-19_s2s4_failure_diagnosis.py` ... `4-23_advanced_algorithm_comparison.py` | Numbered diagnostic/supplementary entry points. |
-| `run_single_experiment.py` | Shared dispatcher for the numbered entry points. |
-| `run_experiments.py` | Full evidence suite corresponding to Sections 4.7--4.18: small-scale reference, main comparison, convergence, reliability stress, fairness trade-off, resource scarcity, scalability, ablation, sensitivity, dynamic warm-start, OOD robustness, and statistical tests. |
-| `enhanced_diagnostic_experiments.py` | Supplemental diagnostics: S2/S4 boundary cases, RFOTO-ABC-D ablation anomaly, dynamic warm-start budget/perturbation checks, and Alibaba workload mapping validation. |
-| `run_advanced_algorithm_comparison.py` | Advanced multi-algorithm comparison for Table 4-18 and Fig. 4-17. It evaluates RFOTO-ABC against Standard-ABC, GA, PSO, DE, Gbest-ABC, MeABC, JADE, LSHADE-lite, CMAES-lite, and GWO under the same RFOTO scenario builder, decoder, objective, and evaluation budget. |
-| `analyze_and_plot.py` | Converts raw experiment files into manuscript tables and publication-ready figures. |
-| `preprocess_alibaba.py` | Builds compact Alibaba workload profiles from `batch_task.tar.gz`, `machine_meta.tar.gz`, and `machine_usage.tar.gz`. |
-| `data_process/generate_wireless_dataset.py` | Generates the 3GPP-inspired Rayleigh/Rician wireless-channel dataset used by the scenarios. |
-| `generate_thesis_documents.py` | Generates Chinese thesis Chapter 3 and Chapter 4 Word documents from experiment results. |
-| `generate_sci_experimental_sections.py` | Generates SCI-style experimental-result and supplementary Word documents. |
-| `translate_sci_docs_to_chinese.py` | Produces Chinese versions of the SCI-style Word documents. |
-| `update_diagnostic_word_docs.py` | Appends the enhanced diagnostic experiments to the four thesis/manuscript Word documents. |
-| `render_pdf_contact_sheets.py` | Renders Word-exported PDFs into page images/contact sheets for visual QA. |
-| `check_package.py` | Validates the source/data/figure package layout before archiving or submission. |
+| `E1.py`-style numbered files | One experiment each, sequential numbering, runnable top to bottom |
+| `common/` | Reusable helpers: saving results (`save.py`), frozen statistics definitions (`stats.py`), package validation (`check_package.py`) |
+| `config/` | Shared configuration: frozen seed bases, scenario labels, budget rules (`settings.py`) |
+| `data/` | Dataset preprocessing: Alibaba trace profiles and wireless-channel dataset generation |
 
-For a detailed table-to-script map, see [`EXPERIMENT_INDEX.md`](EXPERIMENT_INDEX.md).
+## Main experiments (September chain, frozen)
 
-## Unified experimental parameters
+| File | Experiment | Output |
+|---|---|---|
+| `E1_main_suite.py` | Sections 4.7-4.18 evidence suite: small reference (exp47), main comparison + convergence (exp48/49), reliability stress, fairness trade-off, resource scarcity, scalability, ablation, sensitivity, dynamic warm-start, OOD, statistics (exp410-418) | `process/results/` (gitignored working dir; frozen copies in `datas/raw_results/`) |
+| `E2_enhanced_diagnostics.py` | S2/S4 boundary diagnosis, ablation anomaly, dynamic warm-start budget checks, Alibaba workload mapping validation (exp419-422) | `process/results/` |
+| `E3_advanced_comparison.py` | Advanced metaheuristic comparison vs Gbest-ABC, MeABC, JADE, LSHADE-lite, CMAES-lite, GWO (exp423) | `datas/raw_results/exp423_*.csv` |
+| `E4_tables_figures.py` | Rebuild all manuscript tables and figures from raw result CSVs (no re-run) | `process/tables/`, `process/figures/` |
 
-| Parameter | Setting |
-|---|---:|
-| Main scenarios | S1--S6 |
-| Small reference scenario | S0 |
-| Main comparison runs | 30 per scenario |
-| Main comparison budget | 500 function evaluations for S1--S3; 375 for S4--S6 |
-| Reliability stress runs | 15 per blockage level |
-| Fairness trade-off runs | 15 per weight setting |
-| Resource scarcity runs | 8 per bandwidth/CPU scale pair |
-| Scalability runs | 10 per scale setting |
-| Ablation runs | 20 on S4 |
-| Sensitivity runs | 6 per parameter setting |
-| Dynamic warm-start | 3 episodes × 50 slots in the original experiment |
-| Enhanced dynamic diagnosis | 2 episodes × 14 slots × 2 perturbation regimes × 3 budgets |
-| Advanced algorithm comparison | 8 runs × 6 scenarios × 11 algorithms, 320 evaluations per run |
-| Default RFOTO-ABC population | 14 |
-| Default objective weights | `(0.25, 0.15, 0.20, 0.25, 0.15)` for latency, energy, reliability risk, SLA violation, and fairness loss |
+## Revision campaigns (December chain, frozen)
+
+| File | Experiment | Output |
+|---|---|---|
+| `E5_revision_campaigns.py` | Eight revision campaigns: component ladder, budget-matched baselines, SRA-E-ABCO, weight sensitivity, theta sweep, CPU heterogeneity, boundary scan, rolling 20-episode (exp501-507) | `datas/raw_results/exp50x_*.csv` |
+| `E6_rolling_supplement.py` | Rolling 20-episode supplement: Max-gain + alt-seed Cold-RFOTO (exp507b) | `exp507b_*.csv` |
+| `E7_queue_interference.py` | Queue-delay and interference scaling campaign (exp511) | `exp511_*.csv` |
+| `E8_replication20.py` | 20-run replication of main comparison/convergence/ablation/sensitivity/OOD (exp412b/415b/417b) | `exp4xx_*.csv` |
+| `E9_warm_all_scenes.py` | Warm-start across all six scenarios (exp513) | `exp513_*.csv` |
+| `E10_revision_statistics.py` | R1C4 paired statistics: Cliff's delta, rank-biserial, bootstrap CIs, Wilcoxon+Holm, MDE (exp510) | `exp510_*.csv` |
+| `E11_revision_tables.py` | Rebuild revision tables from frozen raw CSVs (no re-run) | `datas/revision_tables/` |
+
+## Figure redraw scripts (read frozen CSVs; no re-run)
+
+| File | Figure | Reads |
+|---|---|---|
+| `E12_fig02_main.py` | Fig. 2 main comparison (Max-gain label) | `exp48_main_comparison.csv` |
+| `E13_fig03_advanced.py` | Fig. 3 advanced comparison (DE-RK naming) | `exp423_*.csv` |
+| `E14_fig07_sens.py` | Fig. 7 parameter sensitivity | `exp415b_sensitivity20.csv` |
+| `E15_fig09_fig10.py` | Fig. 9 temperature + Fig. 10 resource scarcity | `tab11 / exp412b` |
+| `E16_fig13_rolling.py` | Fig. 13 dynamic warm start | `exp507_r2c4_rolling20.csv` |
+| `E17_fig13c_load_split.py` | Fig. 13(c) load-state split | `exp507_r2c4_rolling20.csv` |
+| `E18_export_figure_data.py` | All Fig1-Fig14 plotting data CSVs | frozen tables + raw CSVs |
+
+## Data preprocessing
+
+| File | Purpose |
+|---|---|
+| `data/preprocess_alibaba.py` | Build compact Alibaba workload profiles from the official tars |
+| `data/generate_wireless_dataset.py` | Generate the 3GPP-inspired Rayleigh/Rician channel dataset |
 
 ## Reproduction
 
-From the repository root:
-
 ```bash
-python experiments/check_package.py
-python experiments/preprocess_alibaba.py
-python experiments/data_process/generate_wireless_dataset.py
-python experiments/run_experiments.py
-python experiments/analyze_and_plot.py
-python experiments/enhanced_diagnostic_experiments.py
-python experiments/run_advanced_algorithm_comparison.py --runs 8 --budget 320
+# frozen raw results are already in datas/raw_results/ -- table/figure
+# regeneration needs NO re-run:
+python experiments/E4_tables_figures.py        # September tables+figures
+python experiments/E11_revision_tables.py      # revision tables (LaTeX)
+python experiments/E18_export_figure_data.py  # Fig1-14 plotting CSVs
+
+# full re-runs (expensive; overwrite the frozen CSVs in place):
+python experiments/E1_main_suite.py            # ~days on a laptop
+python experiments/E5_revision_campaigns.py r1c1-ladder --smoke   # smoke first
+python experiments/E3_advanced_comparison.py --runs 8 --budget 320
 ```
 
-The generated files are written to `process/results`, `process/tables`, and
-`process/figures` when scripts are run from this package. The curated outputs
-already included in this `git-content` package are stored in `datas/` and
-`images/`.
+Two engine lines are frozen (see `config/settings.py`): `algorithm/rfoto_core_v1.py` (September chain, imported by E1/E2) and `algorithm/rfoto_core.py` (v2, used by E3 and all December campaigns). Re-runs match the frozen CSVs bit-for-bit only on the matching engine line and seed base.
+
+## Run smoke checks
+
+```bash
+python experiments/common/check_package.py     # validates package layout
+python experiments/E5_revision_campaigns.py r1c1-ladder --smoke
+```

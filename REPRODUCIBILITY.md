@@ -28,16 +28,17 @@ The experiments were designed for CPU execution. A GPU is not required.
 | Tier | Purpose | Command |
 |---|---|---|
 | Curated-data inspection | Use already packaged tables, raw CSVs, and figures. | No computation required. |
-| Package validation | Check required files and artifact counts. | `python experiments/check_package.py` |
-| Rebuild figures/tables | Regenerate manuscript tables and figures from raw result CSV/JSON files. | `python experiments/analyze_and_plot.py` |
-| Rerun core experiments | Recompute Sections 4.7--4.18. | `python experiments/run_experiments.py` |
-| Rerun enhanced diagnostics | Recompute S2/S4, ablation-anomaly, warm-start, and Alibaba-mapping diagnostics. | `python experiments/enhanced_diagnostic_experiments.py` |
-| Rerun advanced comparison | Recompute Table 4-18 and Fig. 4-17. | `python experiments/run_advanced_algorithm_comparison.py --runs 8 --budget 320` |
+| Package validation | Check required files and artifact counts. | `python experiments/common/check_package.py` |
+| Rebuild figures/tables | Regenerate manuscript tables and figures from raw result CSV/JSON files. | `python experiments/E4_tables_figures.py` |
+| Rerun core experiments | Recompute Sections 4.7--4.18. | `python experiments/E1_main_suite.py` |
+| Rerun enhanced diagnostics | Recompute S2/S4, ablation-anomaly, warm-start, and Alibaba-mapping diagnostics. | `python experiments/E2_enhanced_diagnostics.py` |
+| Rerun advanced comparison | Recompute Table 4-18 and Fig. 4-17. | `python experiments/E3_advanced_comparison.py --runs 8 --budget 320` |
 
-For a single experiment, use the numbered entry points or:
+Single experiments map to the numbered E-files; e.g. the ablation block of
+E1 covers Section 4.14, and the revision campaigns each have a CLI selector:
 
 ```bash
-python experiments/run_single_experiment.py 4-14
+python experiments/E5_revision_campaigns.py r1c1-ladder --smoke
 ```
 
 ## 3. Data regeneration
@@ -51,13 +52,13 @@ Alibaba preprocessing uses only:
 Regenerate compact workload profiles:
 
 ```bash
-python experiments/preprocess_alibaba.py
+python experiments/data/preprocess_alibaba.py
 ```
 
 Regenerate wireless data:
 
 ```bash
-python experiments/data_process/generate_wireless_dataset.py
+python experiments/data/generate_wireless_dataset.py
 ```
 
 Alibaba traces provide compute-load heterogeneity only. Wireless topology,

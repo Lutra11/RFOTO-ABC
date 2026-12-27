@@ -30,7 +30,7 @@ Against advanced metaheuristics (JADE, LSHADE-lite, CMAES-lite, GWO, Gbest-ABC, 
 
 ```
 algorithm/            RFOTO-ABC, baselines, decoder, and model
-experiments/          Numbered entry points + revision campaign code (20-run, matched)
+experiments/          E1..E18 experiment files + common/ + config/ + data/
 datas/raw_results/    Frozen per-run CSVs for every experiment
 supplement_material/ SP-1 ... SP-49: complete supplementary data package
 images/               14 manuscript figures (pdf + png)
@@ -41,7 +41,7 @@ datasets/             Alibaba workload + wireless channel setup guide
 
 ```bash
 pip install -r requirements.txt
-python experiments/run_single_experiment.py 4-8   # main comparison, S1-S6
+python experiments/E1_main_suite.py --skip-dynamic  # Sections 4.7-4.18 suite
 ```
 
 - **Per-figure plotting data**: `supplement_material/` (SP-1 ... SP-49, see its README)

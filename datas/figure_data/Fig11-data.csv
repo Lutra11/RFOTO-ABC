@@ -1,0 +1,13 @@
+ood_case,algorithm,objective_mean,violation_rate_pct,runs
+bursty_heavy_load,Delay-Greedy,0.4203,45.15,20
+bursty_heavy_load,RFOTO-ABC,0.3589,32.45,20
+bursty_heavy_load,Standard-ABC,0.8276,67.95,20
+channel_estimation_shift,Delay-Greedy,0.5039,32.05,20
+channel_estimation_shift,RFOTO-ABC,0.4843,31.5,20
+channel_estimation_shift,Standard-ABC,0.7235,67.2,20
+in_distribution,Delay-Greedy,0.2096,6.2,20
+in_distribution,RFOTO-ABC,0.1826,4.3,20
+in_distribution,Standard-ABC,0.4977,45.2,20
+strong_server_heterogeneity,Delay-Greedy,0.4016,43.57,20
+strong_server_heterogeneity,RFOTO-ABC,0.3392,31.97,20
+strong_server_heterogeneity,Standard-ABC,0.7361,68.57,20

@@ -1,40 +1,62 @@
 # Experiment index
 
-The experiment folder follows the SHDMS-ABC publication-code convention: each
-numbered experiment has a direct entry point, while the original full-suite
-scripts remain available for complete recomputation.
+Manuscript item to experiment-file map. Numbered `E1.py`-style files at the
+`experiments/` root are the runnable entry points; `common/` holds shared
+helpers and `config/` the frozen seeds/scenarios. The frozen raw outputs of
+every item live in `datas/raw_results/` (September chain `exp4xx`, December
+revision chain `exp5xx`).
 
-## Main manuscript experiments
+## Main experiments (September chain)
 
-| Manuscript item | Entry point | Primary outputs |
+| Manuscript item | File | Primary outputs |
 |---|---|---|
-| 4.7 small-scale reference | `4-7_small_reference.py` | `exp47_small_reference.csv`, `4-1.xlsx`, `Fig4-1` |
-| 4.8 unified-budget main comparison | `4-8_main_comparison.py` | `exp48_main_comparison.csv`, `4-2.xlsx`, `Fig4-2` |
-| 4.9 convergence behavior | `4-9_convergence.py` | `exp49_convergence.csv`, `4-3.xlsx`, `Fig4-3` |
-| 4.10 reliability stress | `4-10_reliability_stress.py` | `exp410_reliability_stress.csv`, `4-4.xlsx`, `Fig4-4` |
-| 4.11 fairness--efficiency trade-off | `4-11_fairness_tradeoff.py` | `exp411_fairness_tradeoff.csv`, `4-5.xlsx`, `Fig4-5` |
-| 4.12 resource scarcity | `4-12_resource_scarcity.py` | `exp412_resource_scarcity.csv`, `4-6.xlsx`, `Fig4-6` |
-| 4.13 scalability | `4-13_scalability.py` | `exp413_scalability.csv`, `4-7.xlsx`, `Fig4-7` |
-| 4.14 ablation | `4-14_ablation.py` | `exp414_ablation.csv`, `4-8.xlsx`, `Fig4-8` |
-| 4.15 sensitivity | `4-15_parameter_sensitivity.py` | `exp415_sensitivity.csv`, `4-9.xlsx`, `Fig4-9` |
-| 4.16 dynamic warm-start | `4-16_dynamic_warm_start.py` | `exp416_dynamic.csv`, `4-10.xlsx`, `Fig4-10` |
-| 4.17 OOD robustness | `4-17_ood_robustness.py` | `exp417_ood.csv`, `4-11.xlsx`, `Fig4-11` |
-| 4.18 statistical tests | `4-18_statistics.py` | `exp418_statistics.json`, `4-12.xlsx`, `4-13.xlsx`, `Fig4-12` |
+| 4.7 small-scale reference | `E1_main_suite.py` | `exp47_small_reference.csv` |
+| 4.8 unified-budget main comparison | `E1_main_suite.py` | `exp48_main_comparison.csv` |
+| 4.9 convergence behavior | `E1_main_suite.py` | `exp49_convergence.csv` |
+| 4.10 reliability stress | `E1_main_suite.py` | `exp410_reliability_stress.csv` |
+| 4.11 fairness-efficiency trade-off | `E1_main_suite.py` | `exp411_fairness_tradeoff.csv` |
+| 4.12 resource scarcity | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `exp412b_resource_scarcity20.csv` |
+| 4.13 scalability | `E1_main_suite.py` | `exp413_scalability.csv` |
+| 4.14 ablation | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `exp414_ablation.csv` |
+| 4.15 parameter sensitivity | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `exp415b_sensitivity20.csv` |
+| 4.16 dynamic warm-start | `E1_main_suite.py` | `exp416_dynamic.csv` |
+| 4.17 OOD robustness | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `exp417b_ood20.csv` |
+| 4.18 statistical tests | `E1_main_suite.py` | `exp418_pairwise.csv`, `exp418_ranks.csv`, `exp418_statistics.json` |
+| S2/S4 + ablation-anomaly + mapping diagnostics | `E2_enhanced_diagnostics.py` | `exp419`-`exp422` |
+| Table 4-18 / Fig. 4-17 advanced comparison | `E3_advanced_comparison.py` | `exp423_*.csv` |
+| Tables & figures from raw CSVs | `E4_tables_figures.py` | `process/tables/`, `process/figures/` |
 
-## Diagnostic and supplementary experiments
+## Revision campaigns (December chain)
 
-| Manuscript item | Entry point | Primary outputs |
+| Revision item | File | Primary outputs |
 |---|---|---|
-| 4.19 S2/S4 boundary diagnosis | `4-19_s2s4_failure_diagnosis.py` | `exp419_s2s4_failure_diagnosis.csv`, `4-14.xlsx`, `Fig4-13` |
-| 4.20 ablation anomaly diagnosis | `4-20_ablation_anomaly_diagnosis.py` | `exp420_ablation_*`, `4-15.xlsx`, `Fig4-14` |
-| 4.21 dynamic budget diagnosis | `4-21_dynamic_budget_diagnosis.py` | `exp421_dynamic_budget_diagnosis.csv`, `4-16.xlsx`, `Fig4-15` |
-| 4.22 Alibaba workload mapping validation | `4-22_workload_mapping_validation.py` | `exp422_workload_mapping_validation.csv`, `4-17.xlsx`, `Fig4-16` |
-| 4.23 advanced algorithm comparison | `4-23_advanced_algorithm_comparison.py` | `exp423_advanced_algorithm_*`, `4-18.xlsx`, `Fig4-17` |
+| R1C1 component ladder / budget-matched / SRA-E-ABCO | `E5_revision_campaigns.py` (`r1c1-ladder`, `r1c1-matched`, `r1c1-sra`) | `exp501/502/509_*.csv` |
+| R1C3 weight sensitivity | `E5_revision_campaigns.py` (`r1c3-weights`) | `exp503_*.csv` |
+| R3C4 theta sweep | `E5_revision_campaigns.py` (`r3c4-theta`) | `exp504_*.csv` |
+| R2C5 CPU heterogeneity | `E5_revision_campaigns.py` (`r2c5-hetero`) | `exp505_*.csv` |
+| R1C2 boundary scan | `E5_revision_campaigns.py` (`r1c2-scan`) | `exp506_*.csv` |
+| R2C4 rolling 20-episode | `E5_revision_campaigns.py` (`r2c4-rolling`) | `exp507_*.csv` |
+| Rolling supplement (Max-gain, alt-seed) | `E6_rolling_supplement.py` | `exp507b_*.csv` |
+| R2C3 queue/interference scaling | `E7_queue_interference.py` | `exp511_*.csv` |
+| R1C4 paired statistics | `E10_revision_statistics.py` | `exp510_*.csv` |
+| R1C2 warm-start all scenes | `E9_warm_all_scenes.py` | `exp513_*.csv` |
+| Revision LaTeX tables | `E11_revision_tables.py` | `datas/revision_tables/` |
 
-Notes:
+## Figure redraw scripts (frozen CSVs in, PDFs out)
 
-- Experiments 4.8 and 4.9 are generated by one routine because convergence
-  traces are collected during the unified-budget main comparison.
-- Entry points 4.19--4.22 call the enhanced diagnostic script, which regenerates
-  the four diagnostic analyses together to preserve shared inputs.
-- All methods use fixed seed blocks and the same RFOTO scenario evaluator.
+| Figure | File | Input |
+|---|---|---|
+| Fig. 2 main comparison | `E12_fig02_main.py` | `exp48_main_comparison.csv` |
+| Fig. 3 advanced comparison | `E13_fig03_advanced.py` | `exp423_*.csv` |
+| Fig. 7 parameter sensitivity | `E14_fig07_sens.py` | `exp415b_sensitivity20.csv` |
+| Fig. 9 / Fig. 10 | `E15_fig09_fig10.py` | `tab11` / `exp412b` |
+| Fig. 13 dynamic warm start | `E16_fig13_rolling.py` | `exp507_r2c4_rolling20.csv` |
+| Fig. 13(c) load split | `E17_fig13c_load_split.py` | `exp507_r2c4_rolling20.csv` |
+| Fig. 1-14 plotting CSVs | `E18_export_figure_data.py` | frozen tables + raw CSVs |
+
+## Data preprocessing
+
+| Dataset | File |
+|---|---|
+| Alibaba workload profiles | `data/preprocess_alibaba.py` |
+| Wireless channel dataset | `data/generate_wireless_dataset.py` |

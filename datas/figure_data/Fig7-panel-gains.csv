@@ -1,0 +1,16 @@
+intervention,scenario,relative_gain_pct
+No-risk-sampling,S2,-48.73
+No-risk-sampling,S4,56.35
+No-risk-sampling,S6,27.61
+No-fair-selection,S2,-49.88
+No-fair-selection,S4,55.08
+No-fair-selection,S6,26.31
+Random-scout,S2,-49.88
+Random-scout,S4,55.87
+Random-scout,S6,26.52
+Equal shares + repair,S2,-53.53
+Equal shares + repair,S4,45.03
+Equal shares + repair,S6,18.06
+All three search guides disabled,S2,-48.41
+All three search guides disabled,S4,55.87
+All three search guides disabled,S6,27.91
