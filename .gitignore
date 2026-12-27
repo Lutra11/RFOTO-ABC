@@ -39,3 +39,4 @@ datasets/*
 !datasets/DATASET.md
 datas/release_manifest.json
 datas/**/*.json
+images/revision_pdf/
