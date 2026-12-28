@@ -8,8 +8,6 @@
 
 RFOTO-ABC jointly optimizes execution locations, bandwidth shares, and CPU shares in mobile edge computing, combining finite-retransmission reliability, deadline penalties, terminal energy, and service-utility fairness.
 
-This repository contains the **reproducible code, raw per-run data, supplementary material, and all 14 figures** for the revised manuscript (Telecommunication Systems major revision, December 2026).
-
 ![Framework](images/png/Framework.png)
 
 ## Results at a glance
@@ -45,9 +43,9 @@ pip install -r requirements.txt
 python experiments/E1_main_suite.py --skip-dynamic  # Sections 4.7-4.18 suite
 ```
 
-- **Per-figure plotting data**: `supplement_material/` (SP-1 ... SP-49, see its README)
+- **Dataset setup guide**: [datasets/DATASET.md](datasets/DATASET.md)
 - **Reproduction protocol**: [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
-- **Supplementary data**: `supplement_material/` (SP-1 ... SP-49)
+- **Supplementary data**: [supplement_material/](supplement_material/) (SP-1 ... SP-49, see its README)
 
 ## Reproducibility boundaries
 
