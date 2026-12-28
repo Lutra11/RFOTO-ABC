@@ -22,7 +22,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "datas" / "raw_results"
-OUT = ROOT / "datas" / "figure_data"
+OUT = ROOT / "process" / "figure_data"
 OUT.mkdir(parents=True, exist_ok=True)
 
 import pandas as pd

@@ -28,7 +28,7 @@ Eighteen numbered experiment files, plus three shared folders:
 | `E8_replication20.py` | 20-run replication of main comparison/convergence/ablation/sensitivity/OOD (exp412b/415b/417b) | `exp4xx_*.csv` |
 | `E9_warm_all_scenes.py` | Warm-start across all six scenarios (exp513) | `exp513_*.csv` |
 | `E10_revision_statistics.py` | R1C4 paired statistics: Cliff's delta, rank-biserial, bootstrap CIs, Wilcoxon+Holm, MDE (exp510) | `exp510_*.csv` |
-| `E11_revision_tables.py` | Rebuild revision tables from frozen raw CSVs (no re-run) | `datas/revision_tables/` |
+| `E11_revision_tables.py` | Rebuild revision tables from frozen raw CSVs (no re-run) | `process/revision_tables/ (gitignored)` |
 
 ## Figure redraw scripts (read frozen CSVs; no re-run)
 

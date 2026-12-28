@@ -36,8 +36,6 @@ REQUIRED_PATHS = [
     "datasets/README.md",
     "datasets/processed/alibaba_workload_profiles.npz",
     "datasets/wireless_channel/generated_v1/README.md",
-    "datas/README.md",
-    "datas/DATA_DICTIONARY.md",
     "images/README.md",
 ]
 
@@ -58,13 +56,12 @@ def main() -> None:
     missing = [path for path in REQUIRED_PATHS if not (ROOT / path).exists()]
     invalid_xlsx = [
         path.relative_to(ROOT).as_posix()
-        for path in sorted((ROOT / "datas").glob("4-*.xlsx"))
+        for path in sorted((ROOT / "datas").glob("*.xlsx"))
         if not _check_xlsx(path)
     ]
     counts = {
         "algorithm_python_files": _count("algorithm/*.py"),
         "experiment_python_files": _count("experiments/*.py"),
-        "curated_workbooks": _count("datas/4-*.xlsx"),
         "raw_result_files": _count("datas/raw_results/*"),
         "raw_table_csv_files": _count("datas/raw_tables/*.csv"),
         "figure_png_files": _count("images/png/*.png"),

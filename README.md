@@ -32,6 +32,7 @@ Against advanced metaheuristics (JADE, LSHADE-lite, CMAES-lite, GWO, Gbest-ABC, 
 algorithm/            RFOTO-ABC, baselines, decoder, and model
 experiments/          E1..E18 experiment files + common/ + config/ + data/
 datas/raw_results/    Frozen per-run CSVs for every experiment
+datas/raw_tables/     Frozen manuscript table CSVs (Table4-1 ... Table4-18)
 supplement_material/ SP-1 ... SP-49: complete supplementary data package
 images/               14 manuscript figures (pdf + png)
 datasets/             Alibaba workload + wireless channel setup guide
@@ -46,7 +47,7 @@ python experiments/E1_main_suite.py --skip-dynamic  # Sections 4.7-4.18 suite
 
 - **Per-figure plotting data**: `supplement_material/` (SP-1 ... SP-49, see its README)
 - **Reproduction protocol**: [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
-- **Data dictionary**: [datas/DATA_DICTIONARY.md](datas/DATA_DICTIONARY.md)
+- **Supplementary data**: `supplement_material/` (SP-1 ... SP-49)
 
 ## Reproducibility boundaries
 

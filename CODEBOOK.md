@@ -82,4 +82,4 @@ See also:
 
 - `datasets/processed/CODEBOOK.md` for Alibaba-derived workload profiles.
 - `datasets/wireless_channel/generated_v1/CODEBOOK.md` for generated wireless-channel arrays.
-- `datas/DATA_DICTIONARY.md` for result-file level mappings.
+- `supplement_material/README.md` for the SP-1 ... SP-49 supplementary data package.

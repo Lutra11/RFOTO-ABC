@@ -40,7 +40,7 @@ revision chain `exp5xx`).
 | R2C3 queue/interference scaling | `E7_queue_interference.py` | `exp511_*.csv` |
 | R1C4 paired statistics | `E10_revision_statistics.py` | `exp510_*.csv` |
 | R1C2 warm-start all scenes | `E9_warm_all_scenes.py` | `exp513_*.csv` |
-| Revision LaTeX tables | `E11_revision_tables.py` | `datas/revision_tables/` |
+| Revision LaTeX tables | `E11_revision_tables.py` | `process/revision_tables/ (gitignored)` |
 
 ## Figure redraw scripts (frozen CSVs in, PDFs out)
 

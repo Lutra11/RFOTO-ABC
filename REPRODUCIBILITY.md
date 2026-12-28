@@ -73,8 +73,7 @@ Curated manuscript artifacts packaged for release are stored in:
 
 - `datas/raw_results/`
 - `datas/raw_tables/`
-- `datas/result_workbooks/`
-- `datas/4-1.xlsx` ... `datas/4-18.xlsx`
+- `supplement_material/` (SP-1 ... SP-49)
 - `images/png/`
 - `images/pdf/`
 

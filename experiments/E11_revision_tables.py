@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "datas" / "raw_results"
-OUT = ROOT / "datas" / "revision_tables"
+OUT = ROOT / "process" / "revision_tables"
 OUT.mkdir(parents=True, exist_ok=True)
 
 import numpy as np

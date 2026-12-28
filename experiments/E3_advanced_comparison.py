@@ -8,10 +8,9 @@ Outputs:
 * datas/raw_results/exp423_advanced_algorithm_ranks.csv
 * datas/raw_results/exp423_advanced_algorithm_pairwise.csv
 * datas/raw_results/exp423_advanced_algorithm_trace.csv
-* datas/raw_tables/表4-18_高级启发式算法对比.csv
-* datas/4-18.xlsx
-* images/png/Fig4-17_Advanced_Algorithm_Comparison.png
-* images/pdf/Fig4-17_Advanced_Algorithm_Comparison.pdf
+* datas/raw_tables/Table4-18_advanced_comparison.csv
+* images/png/Fig3.png (advanced comparison, redrawn by E13)
+* images/pdf/Fig3.pdf
 """
 
 from __future__ import annotations
@@ -53,9 +52,9 @@ from algorithm.rfoto_core import build_scenario, metrics_record
 DATAS = ROOT / "datas"
 RAW_RESULTS = DATAS / "raw_results"
 RAW_TABLES = DATAS / "raw_tables"
-WORKBOOKS = DATAS / "result_workbooks"
-FIG_PNG = ROOT / "images" / "png"
-FIG_PDF = ROOT / "images" / "pdf"
+WORKBOOKS = ROOT / "process" / "result_workbooks"
+FIG_PNG = ROOT / "process" / "figures" / "png"
+FIG_PDF = ROOT / "process" / "figures" / "pdf"
 for directory in (RAW_RESULTS, RAW_TABLES, WORKBOOKS, FIG_PNG, FIG_PDF):
     directory.mkdir(parents=True, exist_ok=True)
 
@@ -299,8 +298,8 @@ def analyze(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]
     ]
     for col in ["目标均值", "目标标准差", "平均秩", "平均时延(s)", "SLA违约率", "平均可靠性", "Jain公平性", "平均运行时间(s)", "相对最优差距(%)"]:
         paper_table[col] = paper_table[col].map(lambda x: f"{float(x):.4f}")
-    save_csv(paper_table, RAW_TABLES / "表4-18_高级启发式算法对比.csv")
-    save_xlsx(paper_table, DATAS / "4-18.xlsx")
+    save_csv(paper_table, RAW_TABLES / "Table4-18_advanced_comparison.csv")
+    save_xlsx(paper_table, WORKBOOKS / "exp423_advanced_algorithm_paper_table.xlsx")
     save_xlsx(summary, WORKBOOKS / "exp423_advanced_algorithm_summary.xlsx")
     save_xlsx(scenario_wide, WORKBOOKS / "exp423_advanced_algorithm_scenario_objectives.xlsx")
     return summary, ranks, pairwise
@@ -359,7 +358,7 @@ def plot_figure(df: pd.DataFrame, summary: pd.DataFrame, ranks: pd.DataFrame) ->
     ax2.set_ylabel("Gap to best (%)")
     ax2.set_title("(c) Gap among RFOTO-aware/search baselines")
     clean_axis(ax2)
-    save_figure(fig, "Fig4-17_Advanced_Algorithm_Comparison")
+    save_figure(fig, "Fig3_Advanced_Comparison")
 
 
 def main() -> None:

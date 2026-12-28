@@ -1,9 +1,0 @@
-variant,objective_mean,objective_std,runs
-Full RFOTO-ABC,0.277076,0.037967,20
-No risk/fairness terms,0.252336,0.0352,20
-Uniform + no greedy initialization,0.507611,0.052659,20
-Uniform allocation,0.322436,0.044248,20
-No greedy initialization,0.603152,0.042154,20
-No risk guidance,0.278336,0.03699,20
-No fairness terms,0.325795,0.044057,20
-Random scout,0.277076,0.037967,20
