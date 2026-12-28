@@ -61,8 +61,8 @@ conventions used throughout the RFOTO-ABC source and data package.
 
 | Field | Used in | Definition |
 |---|---|---|
-| `reference_objective` | `exp47_small_reference.csv` | Best observed high-budget or compared-run objective used as a small-scale reference. |
-| `reference_gap_percent` | `exp47_small_reference.csv` | Percentage gap to the best observed reference. |
+| `reference_objective` | `RAW_DATA1.csv` | Best observed high-budget or compared-run objective used as a small-scale reference. |
+| `reference_gap_percent` | `RAW_DATA1.csv` | Percentage gap to the best observed reference. |
 | `fe` | convergence traces | Objective-evaluation counter. |
 | `additional_blockage_probability` | reliability stress | Extra blockage probability applied to the S4 channel model. |
 | `w_fairness` | fairness trade-off | Objective weight assigned to the fairness-loss term. |

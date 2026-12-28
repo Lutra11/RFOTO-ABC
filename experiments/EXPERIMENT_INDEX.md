@@ -10,20 +10,20 @@ revision chain `exp5xx`).
 
 | Manuscript item | File | Primary outputs |
 |---|---|---|
-| 4.7 small-scale reference | `E1_main_suite.py` | `exp47_small_reference.csv` |
-| 4.8 unified-budget main comparison | `E1_main_suite.py` | `exp48_main_comparison.csv` |
-| 4.9 convergence behavior | `E1_main_suite.py` | `exp49_convergence.csv` |
-| 4.10 reliability stress | `E1_main_suite.py` | `exp410_reliability_stress.csv` |
-| 4.11 fairness-efficiency trade-off | `E1_main_suite.py` | `exp411_fairness_tradeoff.csv` |
-| 4.12 resource scarcity | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `exp412b_resource_scarcity20.csv` |
-| 4.13 scalability | `E1_main_suite.py` | `exp413_scalability.csv` |
-| 4.14 ablation | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `exp414_ablation.csv` |
-| 4.15 parameter sensitivity | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `exp415b_sensitivity20.csv` |
-| 4.16 dynamic warm-start | `E1_main_suite.py` | `exp416_dynamic.csv` |
-| 4.17 OOD robustness | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `exp417b_ood20.csv` |
-| 4.18 statistical tests | `E1_main_suite.py` | `exp418_pairwise.csv`, `exp418_ranks.csv`, `exp418_statistics.json` |
+| 4.7 small-scale reference | `E1_main_suite.py` | `RAW_DATA1.csv` |
+| 4.8 unified-budget main comparison | `E1_main_suite.py` | `RAW_DATA2.csv` |
+| 4.9 convergence behavior | `E1_main_suite.py` | `RAW_DATA3.csv` |
+| 4.10 reliability stress | `E1_main_suite.py` | `RAW_DATA4.csv` |
+| 4.11 fairness-efficiency trade-off | `E1_main_suite.py` | `RAW_DATA5.csv` |
+| 4.12 resource scarcity | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `RAW_DATA7.csv` |
+| 4.13 scalability | `E1_main_suite.py` | `RAW_DATA8.csv` |
+| 4.14 ablation | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `RAW_DATA9.csv` |
+| 4.15 parameter sensitivity | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `RAW_DATA11.csv` |
+| 4.16 dynamic warm-start | `E1_main_suite.py` | `RAW_DATA12.csv` |
+| 4.17 OOD robustness | `E1_main_suite.py` + `E8_replication20.py` (20-run) | `RAW_DATA14.csv` |
+| 4.18 statistical tests | `E1_main_suite.py` | `RAW_DATA15.csv`, `RAW_DATA16.csv`, `exp418_statistics.json` |
 | S2/S4 + ablation-anomaly + mapping diagnostics | `E2_enhanced_diagnostics.py` | `exp419`-`exp422` |
-| Table 4-18 / Fig. 4-17 advanced comparison | `E3_advanced_comparison.py` | `exp423_*.csv` |
+| Table 4-18 / Fig. 4-17 advanced comparison | `E3_advanced_comparison.py` | `RAW_DATA22 ... RAW_DATA27` |
 | Tables & figures from raw CSVs | `E4_tables_figures.py` | `process/tables/`, `process/figures/` |
 
 ## Revision campaigns (December chain)
@@ -46,12 +46,12 @@ revision chain `exp5xx`).
 
 | Figure | File | Input |
 |---|---|---|
-| Fig. 2 main comparison | `E12_fig02_main.py` | `exp48_main_comparison.csv` |
-| Fig. 3 advanced comparison | `E13_fig03_advanced.py` | `exp423_*.csv` |
-| Fig. 7 parameter sensitivity | `E14_fig07_sens.py` | `exp415b_sensitivity20.csv` |
+| Fig. 2 main comparison | `E12_fig02_main.py` | `RAW_DATA2.csv` |
+| Fig. 3 advanced comparison | `E13_fig03_advanced.py` | `RAW_DATA22 ... RAW_DATA27` |
+| Fig. 7 parameter sensitivity | `E14_fig07_sens.py` | `RAW_DATA11.csv` |
 | Fig. 9 / Fig. 10 | `E15_fig09_fig10.py` | `tab11` / `exp412b` |
-| Fig. 13 dynamic warm start | `E16_fig13_rolling.py` | `exp507_r2c4_rolling20.csv` |
-| Fig. 13(c) load split | `E17_fig13c_load_split.py` | `exp507_r2c4_rolling20.csv` |
+| Fig. 13 dynamic warm start | `E16_fig13_rolling.py` | `RAW_DATA34.csv` |
+| Fig. 13(c) load split | `E17_fig13c_load_split.py` | `RAW_DATA34.csv` |
 | Fig. 1-14 plotting CSVs | `E18_export_figure_data.py` | frozen tables + raw CSVs |
 
 ## Data preprocessing

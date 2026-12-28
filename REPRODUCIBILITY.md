@@ -71,7 +71,7 @@ generator.
 Recomputed raw results are written to `process/results/` by the main scripts.
 Curated manuscript artifacts packaged for release are stored in:
 
-- `datas/raw_results/`
+- `datas/raw_results/` -- `RAW_DATA1.csv` ... `RAW_DATA39.csv` (file map in `datas/raw_results/README.md`)
 - `datas/raw_tables/`
 - `supplement_material/` (SP-1 ... SP-49)
 - `images/png/`

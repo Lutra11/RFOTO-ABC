@@ -30,9 +30,9 @@ RAW_RESULTS = ROOT / "datas" / "raw_results"
 FIG_PDF = ROOT / "images" / "revision_pdf"
 FIG_PDF.mkdir(parents=True, exist_ok=True)
 
-df = pd.read_csv(RAW_RESULTS / "exp423_advanced_algorithm_comparison.csv")
-summary = pd.read_csv(RAW_RESULTS / "exp423_advanced_algorithm_summary.csv")
-ranks = pd.read_csv(RAW_RESULTS / "exp423_advanced_algorithm_ranks.csv")
+df = pd.read_csv(RAW_RESULTS / "RAW_DATA22.csv")
+summary = pd.read_csv(RAW_RESULTS / "RAW_DATA24.csv")
+ranks = pd.read_csv(RAW_RESULTS / "RAW_DATA25.csv")
 
 # unified naming: DE -> DE-RK everywhere in the plot inputs
 for frame in (df, summary, ranks):

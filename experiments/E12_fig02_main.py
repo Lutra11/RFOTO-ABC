@@ -14,7 +14,7 @@ import pandas as pd
 
 from E4_tables_figures import COLORS, MARKERS, clean_axis
 
-d = pd.read_csv(ROOT / "datas" / "raw_results" / "exp48_main_comparison.csv")
+d = pd.read_csv(ROOT / "datas" / "raw_results" / "RAW_DATA2.csv")
 d["algorithm"] = d["algorithm"].replace({"Max-SINR": "Max-gain"})
 COLORS = dict(COLORS)
 COLORS["Max-gain"] = COLORS.pop("Max-SINR")

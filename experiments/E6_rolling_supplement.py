@@ -42,7 +42,7 @@ for episode in range(20):
         print(f"episode {episode+1}/20, {time.time()-t0:.0f}s", flush=True)
 
 df = pd.DataFrame(rows)
-out = ROOT / "datas" / "raw_results" / "exp507b_r2c4_rolling20_supp.csv"
+out = ROOT / "datas" / "raw_results" / "RAW_DATA35.csv"
 df.to_csv(out, index=False)
 print("saved", out, len(df), "rows")
 

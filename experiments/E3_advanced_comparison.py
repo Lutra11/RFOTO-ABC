@@ -3,11 +3,11 @@
 
 Outputs:
 
-* datas/raw_results/exp423_advanced_algorithm_comparison.csv
-* datas/raw_results/exp423_advanced_algorithm_summary.csv
-* datas/raw_results/exp423_advanced_algorithm_ranks.csv
-* datas/raw_results/exp423_advanced_algorithm_pairwise.csv
-* datas/raw_results/exp423_advanced_algorithm_trace.csv
+* datas/raw_results/RAW_DATA22.csv
+* datas/raw_results/RAW_DATA24.csv
+* datas/raw_results/RAW_DATA25.csv
+* datas/raw_results/RAW_DATA26.csv
+* datas/raw_results/RAW_DATA23.csv
 * datas/raw_tables/Table4-18_advanced_comparison.csv
 * images/png/Fig3.png (advanced comparison, redrawn by E13)
 * images/pdf/Fig3.pdf
@@ -162,8 +162,8 @@ def run_experiment(runs: int, budget: int) -> tuple[pd.DataFrame, pd.DataFrame]:
                             }
                         )
         print(f"done {scene}", flush=True)
-    df = save_csv(pd.DataFrame(rows), RAW_RESULTS / "exp423_advanced_algorithm_comparison.csv")
-    trace = save_csv(pd.DataFrame(trace_rows), RAW_RESULTS / "exp423_advanced_algorithm_trace.csv")
+    df = save_csv(pd.DataFrame(rows), RAW_RESULTS / "RAW_DATA22.csv")
+    trace = save_csv(pd.DataFrame(trace_rows), RAW_RESULTS / "RAW_DATA23.csv")
     meta = {
         "script": Path(__file__).name,
         "runs": runs,
@@ -217,8 +217,8 @@ def analyze(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]
     summary["win_count"] = summary["algorithm"].map(win_counts).fillna(0).astype(int)
     best_obj = float(summary["objective_mean"].min())
     summary["gap_to_best_pct"] = 100.0 * (summary["objective_mean"] - best_obj) / max(best_obj, 1e-12)
-    save_csv(summary, RAW_RESULTS / "exp423_advanced_algorithm_summary.csv")
-    save_csv(ranks, RAW_RESULTS / "exp423_advanced_algorithm_ranks.csv")
+    save_csv(summary, RAW_RESULTS / "RAW_DATA24.csv")
+    save_csv(ranks, RAW_RESULTS / "RAW_DATA25.csv")
 
     pairwise_rows = []
     baseline = pivot["RFOTO-ABC"].to_numpy()
@@ -253,7 +253,7 @@ def analyze(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]
         rejects.append(int(running < 0.05))
     pairwise["p_holm"] = p_holm
     pairwise["reject_0_05"] = rejects
-    save_csv(pairwise, RAW_RESULTS / "exp423_advanced_algorithm_pairwise.csv")
+    save_csv(pairwise, RAW_RESULTS / "RAW_DATA26.csv")
 
     scenario_table = (
         df.groupby(["scenario", "algorithm"], as_index=False)
@@ -264,7 +264,7 @@ def analyze(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]
     )
     scenario_wide = scenario_table.pivot(index="scenario", columns="algorithm", values="objective").reset_index()
     scenario_wide = scenario_wide[["scenario"] + ALGORITHMS]
-    save_csv(scenario_wide, RAW_RESULTS / "exp423_advanced_algorithm_scenario_objectives.csv")
+    save_csv(scenario_wide, RAW_RESULTS / "RAW_DATA27.csv")
 
     paper_table = summary.copy()
     paper_table = paper_table.sort_values(["mean_rank", "objective_mean"])

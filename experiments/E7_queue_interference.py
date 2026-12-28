@@ -37,7 +37,7 @@ def main() -> None:
     for w in [0.5, 1.0, 2.0, 4.0]:
         run_cell("interference", w, interference_scale=w)
         print(f"interference scale {w} done", flush=True)
-    save(pd.DataFrame(ROWS), "exp511_r2c3_queue_interference.csv")
+    save(pd.DataFrame(ROWS), "RAW_DATA38.csv")
 
 
 if __name__ == "__main__":

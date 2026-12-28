@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-d = pd.read_csv(ROOT / "datas" / "raw_results" / "exp507_r2c4_rolling20.csv")
+d = pd.read_csv(ROOT / "datas" / "raw_results" / "RAW_DATA34.csv")
 w = d[d.algorithm == "Warm-RFOTO"].copy()
 
 hi = w[w.load_state == "high"]

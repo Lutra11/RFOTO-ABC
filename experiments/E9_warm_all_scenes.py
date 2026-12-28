@@ -37,7 +37,7 @@ def main() -> None:
             rows.append(metrics_record(rule_res, scene, run, {"warm_start": "rule_solution"}))
             rows.append(metrics_record(dg, scene, run, {"warm_start": "rule_solution"}))
         print(f"{scene} done", flush=True)
-    save(pd.DataFrame(rows), "exp513_r1c2_warm_all_scenes.csv")
+    save(pd.DataFrame(rows), "RAW_DATA39.csv")
 
 
 if __name__ == "__main__":

@@ -76,7 +76,7 @@ def main():
     out_rows = []
 
     # 1) budget-matched: RFOTO vs each baseline, pooled across scenarios
-    d = pd.read_csv(RAW / "exp502_r1c1_budget_matched.csv")
+    d = pd.read_csv(RAW / "RAW_DATA29.csv")
     piv = d.pivot_table(index=["scenario", "run"], columns="algorithm", values="objective", aggfunc="mean").dropna()
     base = piv["RFOTO-ABC"].to_numpy()
     comps = []
@@ -90,7 +90,7 @@ def main():
 
     # 2) SRA-E-ABCO: paired against RFOTO on the same instances
     try:
-        sra = pd.read_csv(RAW / "exp509_r1c1_sra_e_abco.csv")
+        sra = pd.read_csv(RAW / "RAW_DATA36.csv")
         m = sra.merge(d[d.algorithm == "RFOTO-ABC"][["scenario", "run", "objective"]], on=["scenario", "run"], suffixes=("_sra", "_rf"))
         st = paired_stats(m["objective_rf"].to_numpy(), m["objective_sra"].to_numpy(), seed=201)
         st["comparison"] = "RFOTO-ABC vs SRA-E-ABCO"; st["campaign"] = "exp509 sra-baseline"
@@ -100,7 +100,7 @@ def main():
 
     # 3) ladder: consecutive-step paired contrasts
     try:
-        lad = pd.read_csv(RAW / "exp501_r1c1_component_ladder.csv")
+        lad = pd.read_csv(RAW / "RAW_DATA28.csv")
         piv = lad.pivot_table(index=["scenario", "run"], columns="ladder_step", values="objective", aggfunc="mean").dropna()
         steps = ["L0-Standard-ABC", "L1+Init", "L2+Decoder", "L3+Fallback", "L4+RiskFairness", "L5+Scout=RFOTO"]
         for a, b in zip(steps, steps[1:]):
@@ -111,8 +111,8 @@ def main():
         print("exp501 missing, skipped", flush=True)
 
     df = pd.DataFrame(out_rows)
-    df.to_csv(RAW / "exp510_r1c4_statistics.csv", index=False, encoding="utf-8-sig")
-    print(f"saved exp510_r1c4_statistics.csv ({len(df)} comparisons)", flush=True)
+    df.to_csv(RAW / "RAW_DATA37.csv", index=False, encoding="utf-8-sig")
+    print(f"saved RAW_DATA37.csv ({len(df)} comparisons)", flush=True)
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         cols = ["campaign", "comparison", "n_pairs", "mean_diff", "ci95_low", "ci95_high", "cliffs_delta", "rank_biserial", "p_wilcoxon", "p_holm", "mde_abs", "rel_mde_pct"]
         print(df[cols].round(4).to_string(index=False))

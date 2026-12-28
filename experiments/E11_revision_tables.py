@@ -25,7 +25,7 @@ def mean_pm_std(series, nd=4):
 
 
 def table_ladder():
-    d = pd.read_csv(RAW / "exp501_r1c1_component_ladder.csv")
+    d = pd.read_csv(RAW / "RAW_DATA28.csv")
     g = d.groupby("ladder_step").agg(
         obj_mean=("objective", "mean"), obj_std=("objective", lambda s: s.std(ddof=1)),
         feas=("feasible", "mean"),
@@ -41,7 +41,7 @@ def table_ladder():
 
 
 def table_matched():
-    d = pd.read_csv(RAW / "exp502_r1c1_budget_matched.csv")
+    d = pd.read_csv(RAW / "RAW_DATA29.csv")
     order = d.groupby("algorithm")["objective"].mean().sort_values().index.tolist()
     lines = []
     for alg in order:
@@ -52,7 +52,7 @@ def table_matched():
 
 
 def table_theta():
-    d = pd.read_csv(RAW / "exp504_r3c4_temperature_ext.csv")
+    d = pd.read_csv(RAW / "RAW_DATA31.csv")
     rf = d[d.variant == "RFOTO-ABC"]
     lines = []
     for theta, sub in rf.groupby("theta"):
@@ -69,7 +69,7 @@ def table_theta():
 
 
 def table_weights():
-    d = pd.read_csv(RAW / "exp503_r1c3_weight_sensitivity.csv")
+    d = pd.read_csv(RAW / "RAW_DATA30.csv")
     # rank stability: mean rank of each algorithm within each (scenario, run, weight_setting)
     d["rank"] = d.groupby(["scenario", "run", "weight_setting"])["objective"].rank()
     ranks = d.groupby(["weight_setting", "algorithm"])["rank"].mean().unstack()
@@ -83,7 +83,7 @@ def table_weights():
 
 
 def table_hetero():
-    d = pd.read_csv(RAW / "exp505_r2c5_heterogeneity.csv")
+    d = pd.read_csv(RAW / "RAW_DATA32.csv")
     piv = d.pivot_table(index="cpu_heterogeneity", columns="algorithm", values="objective", aggfunc="mean")
     lines = []
     for level, row in piv.iterrows():
@@ -94,7 +94,7 @@ def table_hetero():
 
 
 def table_rolling():
-    d = pd.read_csv(RAW / "exp507_r2c4_rolling20.csv")
+    d = pd.read_csv(RAW / "RAW_DATA34.csv")
     ep = d.groupby(["episode", "algorithm"])["objective"].mean().unstack()
     lines = []
     for episode, row in ep.iterrows():
@@ -117,7 +117,7 @@ def table_rolling():
 
 
 def table_boundary():
-    d = pd.read_csv(RAW / "exp506_r1c2_boundary_scan.csv")
+    d = pd.read_csv(RAW / "RAW_DATA33.csv")
     for scan, sub in d.groupby("scan"):
         piv = sub.pivot_table(index=[c for c in ["deadline_mult", "budget", "n_users"] if c in sub.columns and sub[c].nunique() > 1], columns="algorithm", values="objective", aggfunc="mean")
         name = f"tab_r1c2_{scan}.tex"

@@ -24,7 +24,7 @@ RAW = ROOT / "datas" / "raw_results"
 
 
 def exp412_new() -> None:
-    old = pd.read_csv(RAW / "exp412_resource_scarcity.csv")
+    old = pd.read_csv(RAW / "RAW_DATA6.csv")
     rows = []
     for b_scale in [0.5, 0.75, 1.0, 1.25, 1.5]:
         for f_scale in [0.5, 0.75, 1.0, 1.25, 1.5]:
@@ -33,11 +33,11 @@ def exp412_new() -> None:
                 result = run_rfoto_abc(s, 280, 50_000 + run)
                 rows.append(metrics_record(result, "S3", run, {"bandwidth_scale": b_scale, "cpu_scale": f_scale}))
         print(f"exp412 b={b_scale} done", flush=True)
-    save(pd.concat([old, pd.DataFrame(rows)], ignore_index=True), "exp412b_resource_scarcity20.csv")
+    save(pd.concat([old, pd.DataFrame(rows)], ignore_index=True), "RAW_DATA7.csv")
 
 
 def exp415_new() -> None:
-    old = pd.read_csv(RAW / "exp415_sensitivity.csv")
+    old = pd.read_csv(RAW / "RAW_DATA10.csv")
     settings = []
     for value in [8, 14, 20, 28]: settings.append(("population", value, AlgorithmConfig(population=value), None))
     for value in [15, 35, 55]: settings.append(("abandonment_limit", value, AlgorithmConfig(abandonment_limit=value), None))
@@ -57,11 +57,11 @@ def exp415_new() -> None:
             result = run_rfoto_abc(s, 280, 80_000 + run, cfg=cfg)
             rows.append(metrics_record(result, "S4", run, {"parameter": group, "value": value}))
         print(f"exp415 {group}={value} done", flush=True)
-    save(pd.concat([old, pd.DataFrame(rows)], ignore_index=True), "exp415b_sensitivity20.csv")
+    save(pd.concat([old, pd.DataFrame(rows)], ignore_index=True), "RAW_DATA11.csv")
 
 
 def exp417_new() -> None:
-    old = pd.read_csv(RAW / "exp417_ood.csv")
+    old = pd.read_csv(RAW / "RAW_DATA13.csv")
     cases = [
         ("in_distribution", dict(scenario="S2")),
         ("bursty_heavy_load", dict(scenario="S3", load_scale=1.35)),
@@ -78,7 +78,7 @@ def exp417_new() -> None:
                 result = run_optimizer(alg, s, 350, 100_000 + run)
                 rows.append(metrics_record(result, scene, run, {"ood_case": case}))
         print(f"exp417 {case} done", flush=True)
-    save(pd.concat([old, pd.DataFrame(rows)], ignore_index=True), "exp417b_ood20.csv")
+    save(pd.concat([old, pd.DataFrame(rows)], ignore_index=True), "RAW_DATA14.csv")
 
 
 if __name__ == "__main__":

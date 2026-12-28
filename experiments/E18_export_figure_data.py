@@ -4,18 +4,18 @@
 Mapping (PDF Fig # -> figure file -> source):
   Fig1  Framework.pdf                 - schematic, no data (README note only)
   Fig2  Fig01_Workload_Mapping.pdf    - alibaba_workload_profiles.npz + exp422 (CDF + boxplot)
-  Fig3  Fig02_Main_Comparison.pdf     - exp48_main_comparison.csv (median+IQR per scenario/alg)
+  Fig3  Fig02_Main_Comparison.pdf     - RAW_DATA2.csv (median+IQR per scenario/alg)
   Fig4  Fig03_Advanced_Comparison...  - exp423 comparison/ranks/summary (revision_fig03_de_rk.py)
   Fig5  Fig04_Matched_Initialization  - matched-init campaign: source CSV not on disk; rebuilt from tab07 (frozen table numbers)
-  Fig6  Fig05_Ablation_Single_Panel   - exp414_ablation.csv (mean±sd per variant)
+  Fig6  Fig05_Ablation_Single_Panel   - RAW_DATA9.csv (mean±sd per variant)
   Fig7  Fig06_Controlled_Ablation     - 320/1000FE controlled campaign: source CSV not on disk; rebuilt from tab09 (frozen table numbers)
-  Fig8  Fig07_Parameter_Sensitivity   - exp415b_sensitivity20.csv (median+IQR per parameter value; same as redraw script)
+  Fig8  Fig07_Parameter_Sensitivity   - RAW_DATA11.csv (median+IQR per parameter value; same as redraw script)
   Fig9  Fig08_Prespecified_Temperature- new-instance 320FE campaign: source not on disk; values = tab11 F-col & theta=1.6 col (frozen)
-  Fig10 Fig09_Resource_Scarcity.pdf   - exp412b_resource_scarcity20.csv (heatmap cells)
-  Fig11 Fig10_Scenario_Transfer.pdf   - exp417b_ood20.csv (per-case per-alg means, tab12)
+  Fig10 Fig09_Resource_Scarcity.pdf   - RAW_DATA7.csv (heatmap cells)
+  Fig11 Fig10_Scenario_Transfer.pdf   - RAW_DATA14.csv (per-case per-alg means, tab12)
   Fig12 Fig11_Prespecified_Config..   - new-instance campaign: rebuilt from tab13 (frozen table numbers)
-  Fig13 Fig12_Scalability.pdf         - exp413_scalability.csv (objective & runtime by task count)
-  Fig14 Fig13_Dynamic_Warm_Start.pdf  - exp507_r2c4_rolling20.csv (rolling series, revision_fig13_rolling.py)
+  Fig13 Fig12_Scalability.pdf         - RAW_DATA8.csv (objective & runtime by task count)
+  Fig14 Fig13_Dynamic_Warm_Start.pdf  - RAW_DATA34.csv (rolling series, revision_fig13_rolling.py)
 """
 from pathlib import Path
 import sys
@@ -56,7 +56,7 @@ for key, series in [
     s = s[np.isfinite(s)]
     for q, v in zip(["p10", "p25", "p50", "p75", "p90"], np.quantile(s, [0.1, 0.25, 0.5, 0.75, 0.9])):
         rows.append({"series": key, "quantile": q, "value": round(float(v), 4)})
-v = pd.read_csv(RAW / "exp422_workload_mapping_validation.csv")
+v = pd.read_csv(RAW / "RAW_DATA21.csv")
 for _, r in v.iterrows():
     for side in ["source", "generated"]:
         for q in ["p10", "p25", "p50", "p75", "p90"]:
@@ -67,7 +67,7 @@ for _, r in v.iterrows():
 w("Fig2-data.csv", pd.DataFrame(rows), "Alibaba npz quantiles + exp422 mapping validation quantiles")
 
 # ---------- Fig 3: main comparison ----------
-d = pd.read_csv(RAW / "exp48_main_comparison.csv")
+d = pd.read_csv(RAW / "RAW_DATA2.csv")
 d["algorithm"] = d["algorithm"].replace({"Max-SINR": "Max-gain"})
 rows = []
 for alg, sub in d.groupby("algorithm"):
@@ -82,7 +82,7 @@ w("Fig3-data.csv", pd.DataFrame(rows), "exp48 median+IQR per scenario/algorithm 
 
 # ---------- Fig 4: advanced comparison (three panels, frozen schema) ----------
 rows = []
-c = pd.read_csv(RAW / "exp423_advanced_algorithm_comparison.csv")
+c = pd.read_csv(RAW / "RAW_DATA22.csv")
 c["algorithm"] = c["algorithm"].replace({"DE": "DE-RK"})
 # panel (a): per-scenario means normalized to the best method per scenario
 g = c.groupby(["scenario", "algorithm"]).objective.mean().reset_index()
@@ -93,7 +93,7 @@ for scn, sub in g.groupby("scenario"):
                      "scenario": scn, "objective_mean": round(float(r.objective), 6),
                      "normalized_to_best": round(float(r.objective / best), 6)})
 # panel (b): mean ranks
-rk = pd.read_csv(RAW / "exp423_advanced_algorithm_ranks.csv")
+rk = pd.read_csv(RAW / "RAW_DATA25.csv")
 rk["algorithm"] = rk["algorithm"].replace({"DE": "DE-RK"})
 for _, r in rk.iterrows():
     rows.append({"panel": "b_mean_rank", "algorithm": r.algorithm, "scenario": "",
@@ -132,7 +132,7 @@ for line in tab07.strip().splitlines():
 w("Fig5-data.csv", pd.DataFrame(rows), "matched-init 14-candidate campaign; per-run CSV not on disk, values from frozen Table tab:matched")
 
 # ---------- Fig 6: S4 ablation ----------
-d = pd.read_csv(RAW / "exp414_ablation.csv")
+d = pd.read_csv(RAW / "RAW_DATA9.csv")
 rows = []
 lbl = {"RFOTO-ABC": "Full RFOTO-ABC", "RFOTO-ABC-R": "No risk guidance",
        "RFOTO-ABC-RF": "No fairness terms", "RFOTO-ABC-F": "Uniform allocation",
@@ -175,7 +175,7 @@ w("Fig7-data.csv", pd.DataFrame(rows), "controlled 320/1000FE campaign; per-run 
 print("wrote Fig7-panel-gains.csv (panel a/b/c bar values)")
 
 # ---------- Fig 8: parameter sensitivity (20-run) ----------
-d = pd.read_csv(RAW / "exp415b_sensitivity20.csv")
+d = pd.read_csv(RAW / "RAW_DATA11.csv")
 rows = []
 for prm, sub in d.groupby("parameter"):
     g = sub.groupby("value").objective
@@ -210,7 +210,7 @@ df9 = df9[["scenario", "temperature", "mean_objective", "violation_pct"]]
 w("Fig9-data.csv", df9, "new-instance 320FE campaign; objective = tab11 frozen means; violation = frozen Table 11 panel (b) values; per-run CSV not on disk")
 
 # ---------- Fig 10: resource scarcity heatmap ----------
-d = pd.read_csv(RAW / "exp412b_resource_scarcity20.csv")
+d = pd.read_csv(RAW / "RAW_DATA7.csv")
 rows = []
 for (bw, fc), sub in d.groupby(["bandwidth_scale", "cpu_scale"]):
     rows.append({"bandwidth_scale": bw, "cpu_scale": fc,
@@ -221,7 +221,7 @@ for (bw, fc), sub in d.groupby(["bandwidth_scale", "cpu_scale"]):
 w("Fig10-data.csv", pd.DataFrame(rows), "exp412b 20-run heatmap cells (Fig09 redraw source)")
 
 # ---------- Fig 11: scenario transfer ----------
-d = pd.read_csv(RAW / "exp417b_ood20.csv")
+d = pd.read_csv(RAW / "RAW_DATA14.csv")
 rows = []
 for (case, alg), sub in d.groupby(["ood_case", "algorithm"]):
     rows.append({"ood_case": case, "algorithm": alg,
@@ -275,7 +275,7 @@ for (name, s), (v, lo, hi) in GAIN.items():
 w("Fig12-data.csv", pd.DataFrame(rows), "Fig12 frozen schema: (a) mean-over-best ratios from tab13 (b) paired gains vs RFOTO(0.8), vector-extracted, matching manuscript 4.59/5.85/5.62")
 
 # ---------- Fig 13: scalability ----------
-d = pd.read_csv(RAW / "exp413_scalability.csv")
+d = pd.read_csv(RAW / "RAW_DATA8.csv")
 rows = []
 for alg, sub in d.groupby("algorithm"):
     g = sub.groupby("n_users").agg(objective_mean=("objective", "mean"),
@@ -289,7 +289,7 @@ for alg, sub in d.groupby("algorithm"):
 w("Fig13-data.csv", pd.DataFrame(rows), "exp413 objective & runtime by task count")
 
 # ---------- Fig 14: rolling warm start ----------
-d = pd.read_csv(RAW / "exp507_r2c4_rolling20.csv")
+d = pd.read_csv(RAW / "RAW_DATA34.csv")
 rows = []
 # panel (a): slot-mean objective per algorithm (frozen schema: panel/algorithm/slot/value)
 ALG_ORDER = ["Cold-RFOTO", "Warm-RFOTO", "Standard-ABC", "Delay-Greedy"]

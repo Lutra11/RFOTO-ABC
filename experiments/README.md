@@ -15,7 +15,7 @@ Eighteen numbered experiment files, plus three shared folders:
 |---|---|---|
 | `E1_main_suite.py` | Sections 4.7-4.18 evidence suite: small reference (exp47), main comparison + convergence (exp48/49), reliability stress, fairness trade-off, resource scarcity, scalability, ablation, sensitivity, dynamic warm-start, OOD, statistics (exp410-418) | `process/results/` (gitignored working dir; frozen copies in `datas/raw_results/`) |
 | `E2_enhanced_diagnostics.py` | S2/S4 boundary diagnosis, ablation anomaly, dynamic warm-start budget checks, Alibaba workload mapping validation (exp419-422) | `process/results/` |
-| `E3_advanced_comparison.py` | Advanced metaheuristic comparison vs Gbest-ABC, MeABC, JADE, LSHADE-lite, CMAES-lite, GWO (exp423) | `datas/raw_results/exp423_*.csv` |
+| `E3_advanced_comparison.py` | Advanced metaheuristic comparison vs Gbest-ABC, MeABC, JADE, LSHADE-lite, CMAES-lite, GWO (exp423) | `datas/raw_results/RAW_DATA22 ... RAW_DATA27` |
 | `E4_tables_figures.py` | Rebuild all manuscript tables and figures from raw result CSVs (no re-run) | `process/tables/`, `process/figures/` |
 
 ## Revision campaigns (December chain, frozen)
@@ -34,12 +34,12 @@ Eighteen numbered experiment files, plus three shared folders:
 
 | File | Figure | Reads |
 |---|---|---|
-| `E12_fig02_main.py` | Fig. 2 main comparison (Max-gain label) | `exp48_main_comparison.csv` |
-| `E13_fig03_advanced.py` | Fig. 3 advanced comparison (DE-RK naming) | `exp423_*.csv` |
-| `E14_fig07_sens.py` | Fig. 7 parameter sensitivity | `exp415b_sensitivity20.csv` |
-| `E15_fig09_fig10.py` | Fig. 9 temperature + Fig. 10 resource scarcity | `tab11 / exp412b` |
-| `E16_fig13_rolling.py` | Fig. 13 dynamic warm start | `exp507_r2c4_rolling20.csv` |
-| `E17_fig13c_load_split.py` | Fig. 13(c) load-state split | `exp507_r2c4_rolling20.csv` |
+| `E12_fig02_main.py` | Fig. 2 main comparison (Max-gain label) | `RAW_DATA2.csv` |
+| `E13_fig03_advanced.py` | Fig. 3 advanced comparison (DE-RK naming) | `RAW_DATA22 ... RAW_DATA27` |
+| `E14_fig07_sens.py` | Fig. 7 parameter sensitivity | `RAW_DATA11.csv` |
+| `E15_fig09_fig10.py` | Fig. 9 temperature + Fig. 10 resource scarcity | `tab11 / RAW_DATA7` |
+| `E16_fig13_rolling.py` | Fig. 13 dynamic warm start | `RAW_DATA34.csv` |
+| `E17_fig13c_load_split.py` | Fig. 13(c) load-state split | `RAW_DATA34.csv` |
 | `E18_export_figure_data.py` | All Fig1-Fig14 plotting data CSVs | frozen tables + raw CSVs |
 
 ## Data preprocessing

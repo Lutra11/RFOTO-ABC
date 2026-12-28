@@ -31,6 +31,7 @@ REQUIRED_PATHS = [
     "experiments/common/save.py",
     "experiments/common/stats.py",
     "experiments/data/preprocess_alibaba.py",
+    "datas/raw_results/README.md",
     "experiments/data/generate_wireless_dataset.py",
     "datasets/DATASET.md",
     "datasets/README.md",
@@ -62,7 +63,7 @@ def main() -> None:
     counts = {
         "algorithm_python_files": _count("algorithm/*.py"),
         "experiment_python_files": _count("experiments/*.py"),
-        "raw_result_files": _count("datas/raw_results/*"),
+        "raw_result_files": _count("datas/raw_results/*.csv"),
         "raw_table_csv_files": _count("datas/raw_tables/*.csv"),
         "figure_png_files": _count("images/png/*.png"),
         "figure_pdf_files": _count("images/pdf/*.pdf"),

@@ -31,7 +31,7 @@ Against advanced metaheuristics (JADE, LSHADE-lite, CMAES-lite, GWO, Gbest-ABC, 
 ```
 algorithm/            RFOTO-ABC, baselines, decoder, and model
 experiments/          E1..E18 experiment files + common/ + config/ + data/
-datas/raw_results/    Frozen per-run CSVs for every experiment
+datas/raw_results/     Frozen per-run CSVs, RAW_DATA1 ... RAW_DATA39 (see its README.md)
 datas/raw_tables/     Frozen manuscript table CSVs (Table4-1 ... Table4-18)
 supplement_material/ SP-1 ... SP-49: complete supplementary data package
 images/               14 manuscript figures (pdf + png)

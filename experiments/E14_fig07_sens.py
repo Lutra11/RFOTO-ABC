@@ -23,7 +23,7 @@ BLUE = "#0F4D92"
 FIG_PDF = ROOT / "images" / "revision_pdf"
 FIG_PDF.mkdir(parents=True, exist_ok=True)
 
-d = pd.read_csv(ROOT / "datas" / "raw_results" / "exp415b_sensitivity20.csv")
+d = pd.read_csv(ROOT / "datas" / "raw_results" / "RAW_DATA11.csv")
 params = [
     ("population", "Population"),
     ("abandonment_limit", "Abandonment limit"),

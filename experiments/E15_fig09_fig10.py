@@ -20,7 +20,7 @@ RAW = ROOT / "datas" / "raw_results"
 
 
 def fig09_20():
-    d = pd.read_csv(RAW / "exp412b_resource_scarcity20.csv")
+    d = pd.read_csv(RAW / "RAW_DATA7.csv")
     metrics = [("delay_mean_s", "Mean delay (s)", "Blues"), ("violation_rate", "Violation rate", "Reds"), ("offload_rate", "Offloading ratio", "YlGn")]
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.55), gridspec_kw={"wspace": 0.28})
     for ax, (metric, label, cmap) in zip(axes, metrics):
@@ -39,7 +39,7 @@ def fig09_20():
 
 
 def fig10_20():
-    d = pd.read_csv(RAW / "exp417b_ood20.csv")
+    d = pd.read_csv(RAW / "RAW_DATA14.csv")
     cases = ["in_distribution", "bursty_heavy_load", "strong_server_heterogeneity", "channel_estimation_shift"]
     labels = ["In-distribution", "Bursty load", "Strong heterogeneity", "Channel shift"]
     algs = ["RFOTO-ABC", "Standard-ABC", "Delay-Greedy"]

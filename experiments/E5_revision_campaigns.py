@@ -20,7 +20,7 @@ Campaigns
 * campaign_r2c4_rolling             -- rolling experiment extended to
     20 episodes with warm-start failure accounting.
 
-All outputs go to datas/raw_results/exp5xx_*.csv with a shared
+All outputs go to datas/raw_results/RAW_DATA28 ... RAW_DATA39 (see datas/raw_results/README.md) with a shared
 metadata/manifest json so every number in the revised tables has a file on
 disk behind it.
 """
@@ -122,7 +122,7 @@ def campaign_r1c1_component_ladder(runs: int = 20, budget: int = 400) -> pd.Data
             for name, cfg in ladder:
                 result = run_rfoto_abc(s, b, SEED_BASE + 10_000 + scene_idx * 1000 + run, cfg=cfg, algorithm=name)
                 rows.append(metrics_record(result, scene, run, {"ladder_step": name}))
-    return save(pd.DataFrame(rows), "exp501_r1c1_component_ladder.csv")
+    return save(pd.DataFrame(rows), "RAW_DATA28.csv")
 
 
 def campaign_r1c1_budget_matched(runs: int = 20, budget: int = 400) -> pd.DataFrame:
@@ -147,7 +147,7 @@ def campaign_r1c1_budget_matched(runs: int = 20, budget: int = 400) -> pd.DataFr
                     "budget": b, "control": "matched-Fe",
                     "budget_rule": "S1-S3 500 FE, S4-S6 375 FE",
                 }))
-    return save(pd.DataFrame(rows), "exp502_r1c1_budget_matched.csv")
+    return save(pd.DataFrame(rows), "RAW_DATA29.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -169,7 +169,7 @@ def campaign_r1c1_sra_baseline(runs: int = 20, budget: int = 400) -> pd.DataFram
                 "budget": b, "control": "matched-Fe",
                 "adaptation": "service-prior init, Tent scout, tournament onlooker, uniform sharing",
             }))
-    return save(pd.DataFrame(rows), "exp509_r1c1_sra_e_abco.csv")
+    return save(pd.DataFrame(rows), "RAW_DATA36.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -209,7 +209,7 @@ def campaign_r1c3_weight_sensitivity(runs: int = 20, budget: int = 400) -> pd.Da
                 for alg in algorithms:
                     result = run_algorithm(alg, s, b, SEED_BASE + 40_000 + scene_idx * 1000 + run)
                     rows.append(metrics_record(result, scene, run, {"weight_setting": wname, "weights": json.dumps(w.tolist())}))
-    return save(pd.DataFrame(rows), "exp503_r1c3_weight_sensitivity.csv")
+    return save(pd.DataFrame(rows), "RAW_DATA30.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -240,7 +240,7 @@ def campaign_r3c4_temperature_ext(runs: int = 20, budget: int = 400) -> pd.DataF
             for alg in ["RFOTO-ABC", "Standard-ABC", "PSO", "DE", "JADE", "LSHADE-lite", "CMAES-lite", "GWO"]:
                 result = run_algorithm(alg, s, b, SEED_BASE + 60_000 + scene_idx * 1000 + run)
                 rows.append(metrics_record(result, scene, run, {"theta": 1.6, "variant": f"shared-decoder-{alg}"}))
-    return save(pd.DataFrame(rows), "exp504_r3c4_temperature_ext.csv")
+    return save(pd.DataFrame(rows), "RAW_DATA31.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -259,7 +259,7 @@ def campaign_r2c5_heterogeneity(runs: int = 30, budget: int = 400) -> pd.DataFra
                 for alg in ["RFOTO-ABC", "Standard-ABC", "LSHADE-lite", "Delay-Greedy"]:
                     result = run_algorithm(alg, s, b, SEED_BASE + 70_000 + scene_idx * 1000 + run)
                     rows.append(metrics_record(result, scene, run, {"cpu_heterogeneity": level}))
-    return save(pd.DataFrame(rows), "exp505_r2c5_heterogeneity.csv")
+    return save(pd.DataFrame(rows), "RAW_DATA32.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -308,7 +308,7 @@ def campaign_r1c2_boundary_scan(runs: int = 10, budget: int = 400) -> pd.DataFra
             for alg_name, kwargs in [("Hybrid-RuleWarm-RFOTO", {"warm_candidate": warm}), ("Cold-RFOTO", {})]:
                 result = run_rfoto_abc(s, b, SEED_BASE + 87_000 + run, algorithm=alg_name, **kwargs)
                 rows.append(metrics_record(result, "S4", run, {"scan": "warm_hybrid", "budget": b, "warm_start": alg_name == "Hybrid-RuleWarm-RFOTO"}))
-    return save(pd.DataFrame(rows), "exp506_r1c2_boundary_scan.csv")
+    return save(pd.DataFrame(rows), "RAW_DATA33.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -351,7 +351,7 @@ def campaign_r2c4_rolling(runs: int = 20, budget: int = 110) -> pd.DataFrame:
                 rows.append(rec)
             prev_warm = warm_result.best_candidate.copy(); prev_ids = ids.copy()
             prev_assign = {int(uid): int(a) for uid, a in zip(ids, warm_result.solution.assignment)}
-    return save(pd.DataFrame(rows), "exp507_r2c4_rolling20.csv")
+    return save(pd.DataFrame(rows), "RAW_DATA34.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -376,7 +376,7 @@ def mde_paired_sd(sd: float, n: int, alpha: float = 0.05, power: float = 0.8) ->
 
 def analyze_r1c4(campaigns: dict[str, pd.DataFrame]) -> dict:
     out = {}
-    primary = campaigns.get("exp502_r1c1_budget_matched.csv")
+    primary = campaigns.get("RAW_DATA29.csv")
     if primary is not None:
         piv = primary[primary.algorithm.isin(["RFOTO-ABC", "LSHADE-lite", "JADE", "GWO", "CMAES-lite", "MeABC", "Gbest-ABC", "PSO", "DE", "Standard-ABC"])]
         piv = piv.pivot_table(index=["scenario", "run"], columns="algorithm", values="objective", aggfunc="mean").dropna()

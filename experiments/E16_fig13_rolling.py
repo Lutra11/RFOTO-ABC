@@ -33,7 +33,7 @@ def clean_axis(ax):
 
 
 def main():
-    d = pd.read_csv(RAW / "exp507_r2c4_rolling20.csv")
+    d = pd.read_csv(RAW / "RAW_DATA34.csv")
     algs = ["Cold-RFOTO", "Warm-RFOTO", "Standard-ABC", "Delay-Greedy"]
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.55), gridspec_kw={"wspace": 0.36})
 
