@@ -1,14 +1,5 @@
 # RAW_DATA frozen per-run CSVs
 
-39 frozen result files: the per-run raw data behind every figure and table in
-the manuscript. Naming is sequential, `RAW_DATA1.csv` ... `RAW_DATA39.csv`,
-ordered by experimental chain:
-
-- `RAW_DATA1 ... RAW_DATA16` -- September main chain (Sec. 4.7-4.18, `E1_main_suite.py`)
-- `RAW_DATA17 ... RAW_DATA21` -- September diagnostics (Sec. 4.19-4.22, `E2_enhanced_diagnostics.py`)
-- `RAW_DATA22 ... RAW_DATA27` -- September advanced-metaheuristic comparison (Sec. 4.23, `E3_advanced_comparison.py`)
-- `RAW_DATA28 ... RAW_DATA39` -- December revision campaigns (`E5`-`E10`)
-
 ## File map
 
 | File | Origin (experiment id) | Produced by | Content |
@@ -52,26 +43,3 @@ ordered by experimental chain:
 | RAW_DATA37.csv | exp510_r1c4_statistics | `E10_revision_statistics.py` | Revision r1c4: effect-size statistics (Wilcoxon, Cliff's delta, bootstrap CI, MDE). |
 | RAW_DATA38.csv | exp511_r2c3_queue_interference | `E7_queue_interference.py` | Revision r2c3: queue-delay interference experiment. |
 | RAW_DATA39.csv | exp513_r1c2_warm_all_scenes | `E9_warm_all_scenes.py` | Revision r1c2: warm-start runs across all six scenarios. |
-
-## Renaming note
-
-The frozen files were previously stored under experiment-internal names
-(`exp47_*.csv` ... `exp513_*.csv`); they were renamed to `RAW_DATA<n>.csv` for
-release without any content change. The mapping table above keeps the original
-experiment ids. Run-log evidence files in `supplement_material/` (SP-48, SP-49)
-and the docstrings of `E1`/`E2` still quote the original names -- they are
-verbatim records of the freeze-time runs, so they were left untouched.
-
-## Reproducing
-
-- Run the numbered experiment files in `experiments/` (see
-  `experiments/EXPERIMENT_INDEX.md` for the manuscript-item map).
-- `E3`-`E10` write directly back to these `RAW_DATA*.csv` names; they are the
-  original producers of the frozen files.
-- `E1`/`E2` write to the gitignored `process/results/` directory with
-  experiment-internal names (e.g. `exp47_small_reference.csv`); the frozen
-  copies here were produced at revision-freeze time. Use the table above to map
-  a `RAW_DATA<n>` file to its experiment.
-- The optional JSON/log files that appear next to these CSVs after a re-run
-  (run metadata, campaign metadata, audit) are local artifacts (gitignored),
-  not part of the repository.
